@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Student** | [Full Name] — [Student ID] |
+| **Student** | Baran Can Köroğlu - 1007610 |
 | **Course** | Data Structures — Individual Term Project 2026/2027 |
 | **Instructor** | Asst. Prof. Dr. Afan Hasan |
 | **Teaching Assistant** | Lorik Limani |

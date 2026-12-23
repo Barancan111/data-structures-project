@@ -10,6 +10,7 @@ implemented binary min-heap as the required "core algorithm from scratch".
 
 | Item | Value |
 | --- | --- |
+| Student | Baran Can Köroğlu - 1007610 |
 | Course | Data Structures (Individual Term Project 2026/2027) |
 | Instructor | Asst. Prof. Dr. Afan Hasan |
 | Teaching Assistant | Lorik Limani |
@@ -499,10 +500,10 @@ printable version is provided as [`docs/Technical_Report.pdf`](docs/Technical_Re
 [`docs/Technical_Report.html`](docs/Technical_Report.html)).
 
 The PDF includes a cover block, abstract, table of contents, 11 numbered sections, 27 tables,
-the three UML diagrams and four charts. Before submitting, replace `[Full Name]`,
-`[Student ID]`, `[Date]` and the GitHub repository link on the cover block in
-`docs/Technical_Report.md`, then re-run `scripts\export_report.ps1` (or simply edit the text in
-your PDF editor / regenerate with your own tool).
+the three UML diagrams and four charts. The cover block in `docs/Technical_Report.md` is
+filled in with the student information (Baran Can Köroğlu - 1007610), the submission date and
+the GitHub repository link; if you edit the report, re-run `scripts\export_report.ps1` to
+regenerate the HTML and PDF files.
 
 ---
 
@@ -534,17 +535,21 @@ git push
 
 ## 15. Submission Checklist
 
-- [ ] Open the project in IntelliJ IDEA and confirm it builds (`Build → Rebuild Project`).
-- [ ] Run `1. Console App (Main)` and try options 3, 4, 5, 8 (also demoed in `results/console_demo.txt`).
-- [ ] Run `2. Run All Tests (17 tests)` — expect 17 / 17 passed.
-- [ ] Put your name and student number on the report cover page (replace the placeholders in
-      `docs/Technical_Report.md`) and re-export the PDF if needed.
+- [x] Source code, datasets, README, tests and technical report are organized in one project
+      folder and in the submission ZIP.
+- [x] Project compiles and all 17 tests pass (`scripts\run_tests.ps1`, 17 / 17 passed).
+- [x] Menu options are demonstrated in `results\console_demo.txt` and
+      `results\error_handling_demo.txt`; the app can be run in IntelliJ IDEA with
+      `1. Console App (Main)` (or `scripts\run_app.ps1`).
+- [x] Report cover page is filled in with the student information (Baran Can Köroğlu - 1007610),
+      the date and the GitHub repository link, and the PDF/HTML report is regenerated.
 - [x] GitHub repository link is set in the report and README
-      (<https://github.com/Barancan111/data-structures-project>).
-- [ ] Confirm that the latest commit is visible on GitHub and that the repository is shared
-      with the instructor/TA as requested in the course announcement.
-- [ ] Zip the project folder (or upload to OneDrive and share a view link) and submit the
-      single ZIP / OneDrive link through Microsoft Forms before **27 December 2026, 23:59**.
+      (<https://github.com/Barancan111/data-structures-project>) and the commits are pushed.
+- [ ] Make the repository accessible to the teaching staff (currently private: change it to
+      public or add the instructor/TA as a collaborator) as requested in the course
+      announcement.
+- [ ] Upload the single ZIP file to OneDrive, test the share link, and submit the link
+      through Microsoft Forms before **27 December 2026, 23:59**.
 
 ---
 
