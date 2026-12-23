@@ -1,0 +1,17 @@
+Running performance benchmark: N = [1000, 2000, 4000, 8000, 16000, 32000, 64000], trials = 5, inner target work = 120000
+Warming up the JVM (2 x 2000 patients) ...
+
+BENCHMARK RESULTS - median of 5 trial(s), times in milliseconds (ms)
+Own = BinaryHeapPriorityQueue (student implementation); Alg = algs4 MinPQ; FIFO = algs4 Queue;
+Each timing is the average over R inner repetitions (algs4 Stopwatch, 1 ms resolution).
+OwnCmp = comparator calls made by the own heap for insert-all + remove-all of one run.
+       N       R     OwnIns     OwnRem     AlgIns     AlgRem    FIFOAdd    FIFORem      PQSim    FIFOSim       OwnCmp
+    1000     120     0.0167     0.0917     0.0167     0.1000     0.0083     0.0083     0.2500     0.1333        16890
+    2000      60     0.0167     0.2000     0.0167     0.2167     0.0167     0.0000     0.5000     0.2667        37668
+    4000      30     0.0667     0.5333     0.1000     0.5333     0.0333     0.0000     1.3000     0.6333        83410
+    8000      15     0.2000     1.2667     0.2667     1.2000     0.1333     0.0667     2.8000     1.4000       182850
+   16000       8     0.5000     3.5000     0.5000     3.8750     0.1250     0.1250     7.7500     3.6250       397488
+   32000       4     1.7500    12.2500     1.5000    14.0000     0.7500     0.0000    23.5000    12.5000       859358
+   64000       2     4.0000    35.5000     5.0000    37.0000     1.5000     0.5000    63.0000    27.5000      1845833
+Benchmark CSV written to C:\Users\pc\Documents\Varsayılan Proje\results\benchmark_results.csv
+Total benchmark wall-clock time: 5.96 s

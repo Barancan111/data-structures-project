@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="Time to insert all N patients and remove them all">
+<rect x="0" y="0" width="960" height="560" fill="#ffffff"/>
+<rect x="0" y="0" width="960" height="6" fill="#1f5fa8"/>
+<text x="40.0" y="38.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21.0" font-weight="bold" fill="#22262b" text-anchor="start">Time to insert all N patients and remove them all</text>
+<text x="40.0" y="62.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="normal" fill="#5b6470" text-anchor="start">Median of 5 trials, algs4 Stopwatch, times in milliseconds. FIFO is O(1) per operation; binary heaps are O(log N).</text>
+<rect x="420.0" y="74.0" width="14" height="10" fill="#1f5fa8" rx="2"/>
+<text x="440.0" y="83.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="normal" fill="#22262b" text-anchor="start">Own binary heap</text>
+<rect x="550.0" y="74.0" width="14" height="10" fill="#2e8b57" rx="2"/>
+<text x="570.0" y="83.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="normal" fill="#22262b" text-anchor="start">algs4 MinPQ</text>
+<rect x="660.0" y="74.0" width="14" height="10" fill="#e07b1a" rx="2"/>
+<text x="680.0" y="83.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="normal" fill="#22262b" text-anchor="start">FIFO (algs4 Queue)</text>
+<rect x="86" y="114" width="824" height="360" fill="#fbfcfd" stroke="#e3e6ea" stroke-width="1"/>
+<line x1="86" y1="474.0" x2="910" y2="474.0" stroke="#e3e6ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="76.0" y="478.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="end">0</text>
+<line x1="86" y1="402.0" x2="910" y2="402.0" stroke="#e3e6ea" stroke-width="1"/>
+<text x="76.0" y="406.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="end">10</text>
+<line x1="86" y1="330.0" x2="910" y2="330.0" stroke="#e3e6ea" stroke-width="1"/>
+<text x="76.0" y="334.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="end">20</text>
+<line x1="86" y1="258.0" x2="910" y2="258.0" stroke="#e3e6ea" stroke-width="1"/>
+<text x="76.0" y="262.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="end">30</text>
+<line x1="86" y1="186.0" x2="910" y2="186.0" stroke="#e3e6ea" stroke-width="1"/>
+<text x="76.0" y="190.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="end">40</text>
+<line x1="86" y1="114.0" x2="910" y2="114.0" stroke="#e3e6ea" stroke-width="1"/>
+<text x="76.0" y="118.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="end">50</text>
+<line x1="86" y1="114" x2="86" y2="474" stroke="#3b3f45" stroke-width="1.5"/>
+<line x1="86" y1="474" x2="910" y2="474" stroke="#3b3f45" stroke-width="1.5"/>
+<text x="76.0" y="106.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#5b6470" text-anchor="end">ms</text>
+<polyline fill="none" stroke="#e07b1a" stroke-width="2.5" stroke-linejoin="round" points="86.0,473.9 223.3,473.9 360.7,473.8 498.0,472.6 635.3,472.2 772.7,468.6 910.0,459.6"/>
+<circle cx="86.0" cy="473.9" r="4.5" fill="#ffffff" stroke="#e07b1a" stroke-width="2.5"/>
+<text x="86.0" y="463.9" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#e07b1a" text-anchor="middle">0.0</text>
+<circle cx="223.3" cy="473.9" r="4.5" fill="#ffffff" stroke="#e07b1a" stroke-width="2.5"/>
+<text x="223.3" y="463.9" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#e07b1a" text-anchor="middle">0.0</text>
+<circle cx="360.7" cy="473.8" r="4.5" fill="#ffffff" stroke="#e07b1a" stroke-width="2.5"/>
+<text x="360.7" y="463.8" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#e07b1a" text-anchor="middle">0.0</text>
+<circle cx="498.0" cy="472.6" r="4.5" fill="#ffffff" stroke="#e07b1a" stroke-width="2.5"/>
+<text x="498.0" y="462.6" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#e07b1a" text-anchor="middle">0.2</text>
+<circle cx="635.3" cy="472.2" r="4.5" fill="#ffffff" stroke="#e07b1a" stroke-width="2.5"/>
+<text x="635.3" y="462.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#e07b1a" text-anchor="middle">0.3</text>
+<circle cx="772.7" cy="468.6" r="4.5" fill="#ffffff" stroke="#e07b1a" stroke-width="2.5"/>
+<text x="772.7" y="458.6" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#e07b1a" text-anchor="middle">0.8</text>
+<circle cx="910.0" cy="459.6" r="4.5" fill="#ffffff" stroke="#e07b1a" stroke-width="2.5"/>
+<text x="910.0" y="449.6" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#e07b1a" text-anchor="middle">2</text>
+<polyline fill="none" stroke="#1f5fa8" stroke-width="2.5" stroke-linejoin="round" points="86.0,473.2 223.3,472.4 360.7,469.7 498.0,463.4 635.3,445.2 772.7,373.2 910.0,189.6"/>
+<circle cx="86.0" cy="473.2" r="4.5" fill="#ffffff" stroke="#1f5fa8" stroke-width="2.5"/>
+<text x="86.0" y="463.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#1f5fa8" text-anchor="middle">0.1</text>
+<line x1="86.0" y1="474" x2="86.0" y2="479" stroke="#3b3f45" stroke-width="1.5"/>
+<text x="86.0" y="494.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#22262b" text-anchor="middle">1000</text>
+<circle cx="223.3" cy="472.4" r="4.5" fill="#ffffff" stroke="#1f5fa8" stroke-width="2.5"/>
+<text x="223.3" y="462.4" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#1f5fa8" text-anchor="middle">0.2</text>
+<line x1="223.3" y1="474" x2="223.3" y2="479" stroke="#3b3f45" stroke-width="1.5"/>
+<text x="223.3" y="494.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#22262b" text-anchor="middle">2000</text>
+<circle cx="360.7" cy="469.7" r="4.5" fill="#ffffff" stroke="#1f5fa8" stroke-width="2.5"/>
+<text x="360.7" y="459.7" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#1f5fa8" text-anchor="middle">0.6</text>
+<line x1="360.7" y1="474" x2="360.7" y2="479" stroke="#3b3f45" stroke-width="1.5"/>
+<text x="360.7" y="494.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#22262b" text-anchor="middle">4000</text>
+<circle cx="498.0" cy="463.4" r="4.5" fill="#ffffff" stroke="#1f5fa8" stroke-width="2.5"/>
+<text x="498.0" y="453.4" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#1f5fa8" text-anchor="middle">1.5</text>
+<line x1="498.0" y1="474" x2="498.0" y2="479" stroke="#3b3f45" stroke-width="1.5"/>
+<text x="498.0" y="494.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#22262b" text-anchor="middle">8000</text>
+<circle cx="635.3" cy="445.2" r="4.5" fill="#ffffff" stroke="#1f5fa8" stroke-width="2.5"/>
+<text x="635.3" y="435.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#1f5fa8" text-anchor="middle">4</text>
+<line x1="635.3" y1="474" x2="635.3" y2="479" stroke="#3b3f45" stroke-width="1.5"/>
+<text x="635.3" y="494.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#22262b" text-anchor="middle">16000</text>
+<circle cx="772.7" cy="373.2" r="4.5" fill="#ffffff" stroke="#1f5fa8" stroke-width="2.5"/>
+<text x="772.7" y="363.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#1f5fa8" text-anchor="middle">14</text>
+<line x1="772.7" y1="474" x2="772.7" y2="479" stroke="#3b3f45" stroke-width="1.5"/>
+<text x="772.7" y="494.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#22262b" text-anchor="middle">32000</text>
+<circle cx="910.0" cy="189.6" r="4.5" fill="#ffffff" stroke="#1f5fa8" stroke-width="2.5"/>
+<text x="910.0" y="179.6" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#1f5fa8" text-anchor="middle">39.5</text>
+<line x1="910.0" y1="474" x2="910.0" y2="479" stroke="#3b3f45" stroke-width="1.5"/>
+<text x="910.0" y="494.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#22262b" text-anchor="middle">64000</text>
+<polyline fill="none" stroke="#2e8b57" stroke-width="2.5" stroke-linejoin="round" points="86.0,473.2 223.3,472.3 360.7,469.4 498.0,463.4 635.3,442.5 772.7,362.4 910.0,171.6"/>
+<circle cx="86.0" cy="473.2" r="4.5" fill="#ffffff" stroke="#2e8b57" stroke-width="2.5"/>
+<circle cx="223.3" cy="472.3" r="4.5" fill="#ffffff" stroke="#2e8b57" stroke-width="2.5"/>
+<circle cx="360.7" cy="469.4" r="4.5" fill="#ffffff" stroke="#2e8b57" stroke-width="2.5"/>
+<circle cx="498.0" cy="463.4" r="4.5" fill="#ffffff" stroke="#2e8b57" stroke-width="2.5"/>
+<circle cx="635.3" cy="442.5" r="4.5" fill="#ffffff" stroke="#2e8b57" stroke-width="2.5"/>
+<circle cx="772.7" cy="362.4" r="4.5" fill="#ffffff" stroke="#2e8b57" stroke-width="2.5"/>
+<circle cx="910.0" cy="171.6" r="4.5" fill="#ffffff" stroke="#2e8b57" stroke-width="2.5"/>
+<text x="28.0" y="294.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13.0" font-weight="bold" fill="#5b6470" text-anchor="middle" transform="rotate(-90.0 28.0 294.0)">Elapsed time (ms)</text>
+<text x="498.0" y="538.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13.0" font-weight="bold" fill="#5b6470" text-anchor="middle">Number of patients N (logarithmic spacing, each step doubles N)</text>
+<text x="40.0" y="554.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="normal" fill="#5b6470" text-anchor="start">Source: results/benchmark_results.csv. Measurement per point = median over trials of (insert-all time + remove-all time).</text>
+</svg>

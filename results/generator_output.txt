@@ -1,0 +1,7 @@
+Generated 200 patients -> C:\Users\pc\Documents\Varsayılan Proje\data\patients.csv
+Seed: 2026; arrival window: 0..479 minutes after 08:00
+  Urgency 1 (Critical  ): 11
+  Urgency 2 (Emergency ): 41
+  Urgency 3 (Urgent    ): 52
+  Urgency 4 (Standard  ): 57
+  Urgency 5 (Non-urgent): 39

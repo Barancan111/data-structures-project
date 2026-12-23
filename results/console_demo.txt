@@ -1,0 +1,496 @@
+================================================================================
+  HOSPITAL PATIENT PRIORITY MANAGEMENT SYSTEM
+  Data Structures - Individual Term Project (Project 5)
+  Priority queue (urgency, then arrival time) vs. ordinary FIFO queue
+================================================================================
+Structures in use: algs4 MinPQ, Queue, SeparateChainingHashST (HashST role),
+                   own BinaryHeapPriorityQueue, algs4 Merge, algs4 MaxPQ, Comparator.
+
+=== DEFAULT DATASET LOADED ===
+Source: data\patients.csv
+Patients loaded: 200 (validated; duplicate IDs are rejected)
+Urgency distribution: 1-Critical=11, 2-Emergency=41, 3-Urgent=52, 4-Standard=57, 5-Non-urgent=39
+Arrival window: 08:00 to 15:59 (minutes 0..479 after 08:00)
+At shift time 08:00: 2 patient(s) already waiting, 198 scheduled to arrive later.
+Tip: use option 3 for the waiting list, 4 to treat patients, 8 to compare policies.
+
+--------------------------------------------------------------------------------
+Shift time: 08:00 (minute 0) | Registered: 200 | Waiting: 2 | Scheduled: 198 | Treated: 0
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+================================================================================================
+ WAITING LIST IN PRIORITY ORDER (urgency, then arrival time)      current time: 08:00 (minute 0)
+------------------------------------------------------------------------------------------------
+ Rank  ID      Name                 Urgency          Arrived      Waited
+------------------------------------------------------------------------------------------------
+    1  P0001   Busra Tekin          1 - Critical     08:00        0 min
+    2  P0002   Emre Cetin           3 - Urgent       08:00        0 min
+------------------------------------------------------------------------------------------------
+ Total waiting patients: 2
+ Patients still scheduled to arrive later (not in the waiting list yet): 198
+================================================================================================
+
+--------------------------------------------------------------------------------
+Shift time: 08:00 (minute 0) | Registered: 200 | Waiting: 2 | Scheduled: 198 | Treated: 0
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+================================================================================
+ TREATED NEXT PATIENT
+================================================================================
+ Patient            : P0001 - Busra Tekin
+ Urgency            : 1 - Critical  (service time 30 min)
+ Arrived            : 08:00 (minute 0)
+ Treatment start    : 08:00 (minute 0)
+ Waiting time       : 0 min
+ Treatment finishes : 08:30 (minute 30)
+================================================================================
+Queue status -> waiting: 16, scheduled: 183, treated: 1 | Shift time: 08:30 (minute 30)
+
+--------------------------------------------------------------------------------
+Shift time: 08:30 (minute 30) | Registered: 200 | Waiting: 16 | Scheduled: 183 | Treated: 1
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+================================================================================
+ TREATED NEXT PATIENT
+================================================================================
+ Patient            : P0015 - Mehmet Ozer
+ Urgency            : 1 - Critical  (service time 30 min)
+ Arrived            : 08:27 (minute 27)
+ Treatment start    : 08:30 (minute 30)
+ Waiting time       : 3 min
+ Treatment finishes : 09:00 (minute 60)
+================================================================================
+Queue status -> waiting: 28, scheduled: 170, treated: 2 | Shift time: 09:00 (minute 60)
+
+--------------------------------------------------------------------------------
+Shift time: 09:00 (minute 60) | Registered: 200 | Waiting: 28 | Scheduled: 170 | Treated: 2
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+================================================================================================
+ WAITING LIST IN PRIORITY ORDER (urgency, then arrival time)      current time: 09:00 (minute 60)
+------------------------------------------------------------------------------------------------
+ Rank  ID      Name                 Urgency          Arrived      Waited
+------------------------------------------------------------------------------------------------
+    1  P0004   Ismail Korkmaz       2 - Emergency    08:05       55 min
+    2  P0007   Efe Turan            2 - Emergency    08:09       51 min
+    3  P0012   Derya Koc            2 - Emergency    08:21       39 min
+    4  P0014   Tolga Kilic          2 - Emergency    08:25       35 min
+    5  P0018   Can Yalcin           2 - Emergency    08:32       28 min
+    6  P0021   Deniz Dogan          2 - Emergency    08:36       24 min
+    7  P0028   Huseyin Aydin        2 - Emergency    08:50       10 min
+    8  P0029   Ali Demir            2 - Emergency    08:53        7 min
+    9  P0002   Emre Cetin           3 - Urgent       08:00       60 min
+   10  P0008   Efe Aksoy            3 - Urgent       08:10       50 min
+   11  P0010   Mert Koc             3 - Urgent       08:20       40 min
+   12  P0013   Elif Gunes           3 - Urgent       08:24       36 min
+   13  P0020   Ismail Kurt          3 - Urgent       08:34       26 min
+   14  P0030   Kubra Polat          3 - Urgent       08:56        4 min
+   15  P0003   Ibrahim Aydin        4 - Standard     08:01       59 min
+   16  P0005   Hasan Cetin          4 - Standard     08:05       55 min
+   17  P0009   Ismail Ozturk        4 - Standard     08:18       42 min
+   18  P0019   Omer Aslan           4 - Standard     08:34       26 min
+   19  P0022   Selin Sahin          4 - Standard     08:39       21 min
+   20  P0023   Kubra Ozturk         4 - Standard     08:41       19 min
+   21  P0026   Kerem Sahin          4 - Standard     08:46       14 min
+   22  P0006   Murat Celik          5 - Non-urgent   08:06       54 min
+   23  P0011   Mert Turan           5 - Non-urgent   08:20       40 min
+   24  P0016   Mert Kilic           5 - Non-urgent   08:29       31 min
+   25  P0017   Ismail Ozturk        5 - Non-urgent   08:30       30 min
+------------------------------------------------------------------------------------------------
+ Showing the top 25 of 28 waiting patients (3 more are waiting, not shown).
+ Patients still scheduled to arrive later (not in the waiting list yet): 170
+================================================================================================
+
+--------------------------------------------------------------------------------
+Shift time: 09:00 (minute 60) | Registered: 200 | Waiting: 28 | Scheduled: 170 | Treated: 2
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+Patient ID to look up: ====================================================================================
+ PATIENT DETAILS
+====================================================================================
+ Patient ID      : P0004
+ Name            : Ismail Korkmaz
+ Urgency         : 2 - Emergency
+ Arrival time    : 08:05 (minute 5)
+ Service time    : 20 min
+ Status          : WAITING - position 1 of 28 in the priority queue
+ Waited so far   : 55 min (current time 09:00, minute 60)
+====================================================================================
+
+--------------------------------------------------------------------------------
+Shift time: 09:00 (minute 60) | Registered: 200 | Waiting: 28 | Scheduled: 170 | Treated: 2
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+Patient ID to look up: ====================================================================================
+ PATIENT DETAILS
+====================================================================================
+ Patient ID      : P0015
+ Name            : Mehmet Ozer
+ Urgency         : 1 - Critical
+ Arrival time    : 08:27 (minute 27)
+ Service time    : 30 min
+ Status          : TREATED
+ Treatment start : 08:30 (minute 30)
+ Waiting time    : 3 min
+ Treatment finish: 09:00 (minute 60)
+====================================================================================
+
+--------------------------------------------------------------------------------
+Shift time: 09:00 (minute 60) | Registered: 200 | Waiting: 28 | Scheduled: 170 | Treated: 2
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+================================================================================================
+ TREATED-PATIENT LOG (treatment order = FIFO log)      current time: 09:00 (minute 60)
+------------------------------------------------------------------------------------------------
+   #  ID      Name                 Urgency      Arrived  Started     Waited   Service
+------------------------------------------------------------------------------------------------
+   1  P0001   Busra Tekin          1 - Critical 08:00    08:00         0 min     30 min
+   2  P0015   Mehmet Ozer          1 - Critical 08:27    08:30         3 min     30 min
+------------------------------------------------------------------------------------------------
+ Total treated patients: 2
+================================================================================================
+
+--------------------------------------------------------------------------------
+Shift time: 09:00 (minute 60) | Registered: 200 | Waiting: 28 | Scheduled: 170 | Treated: 2
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+================================================================================================
+ SESSION REPORT - TREATED PATIENTS SO FAR
+ Policy            : Interactive session (algs4 MinPQ waiting room + FIFO treated log)
+ Queue structure   : algs4 MinPQ (binary heap)
+ Treated patients  : 2
+ Completion time   : 09:00 (minute 60)
+------------------------------------------------------------------------------------------------
+ Urgency Label           Treated   Avg wait (min)   Max wait (min)
+------------------------------------------------------------------------------------------------
+ 1       Critical              2             1.50                3
+ 2       Emergency             0             0.00                0
+ 3       Urgent                0             0.00                0
+ 4       Standard              0             0.00                0
+ 5       Non-urgent            0             0.00                0
+------------------------------------------------------------------------------------------------
+ All patients                  2             1.50                3
+ Critical (levels 1-2)         2             1.50                3
+------------------------------------------------------------------------------------------------
+ Top 5 longest waits (algs4 MaxPQ):
+  Rank  ID      Name                 Urg   Arrived  Started     Waited
+     1  P0015   Mehmet Ozer          1     08:27    08:30         3 min
+     2  P0001   Busra Tekin          1     08:00    08:00         0 min
+================================================================================================
+Note: partial report. 28 patient(s) are still waiting and 170 have not arrived yet.
+
+--------------------------------------------------------------------------------
+Shift time: 09:00 (minute 60) | Registered: 200 | Waiting: 28 | Scheduled: 170 | Treated: 2
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+--- Register a new patient ---
+Patient ID (e.g. P0201): Patient name: Urgency (1=Critical, 2=Emergency, 3=Urgent, 4=Standard, 5=Non-urgent): Please enter a number between 1 and 5.
+Urgency (1=Critical, 2=Emergency, 3=Urgent, 4=Standard, 5=Non-urgent): Current shift time is 09:00 (minute 60).
+Arrival time in minutes from 08:00 [press Enter for now = 60]: Registered P0201 - Zeynep Arslan: arrived at 09:00 (minute 60) -> added to the priority waiting room.
+
+--------------------------------------------------------------------------------
+Shift time: 09:00 (minute 60) | Registered: 201 | Waiting: 29 | Scheduled: 170 | Treated: 2
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+Patient ID to look up: ====================================================================================
+ PATIENT DETAILS
+====================================================================================
+ Patient ID      : P0201
+ Name            : Zeynep Arslan
+ Urgency         : 1 - Critical
+ Arrival time    : 09:00 (minute 60)
+ Service time    : 30 min
+ Status          : WAITING - position 1 of 29 in the priority queue
+ Waited so far   : 0 min (current time 09:00, minute 60)
+====================================================================================
+
+--------------------------------------------------------------------------------
+Shift time: 09:00 (minute 60) | Registered: 201 | Waiting: 29 | Scheduled: 170 | Treated: 2
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+================================================================================
+ TREATED NEXT PATIENT
+================================================================================
+ Patient            : P0201 - Zeynep Arslan
+ Urgency            : 1 - Critical  (service time 30 min)
+ Arrived            : 09:00 (minute 60)
+ Treatment start    : 09:00 (minute 60)
+ Waiting time       : 0 min
+ Treatment finishes : 09:30 (minute 90)
+================================================================================
+Queue status -> waiting: 41, scheduled: 157, treated: 3 | Shift time: 09:30 (minute 90)
+
+--------------------------------------------------------------------------------
+Shift time: 09:30 (minute 90) | Registered: 201 | Waiting: 41 | Scheduled: 157 | Treated: 3
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+Patient ID to look up: ====================================================================================
+ PATIENT DETAILS
+====================================================================================
+ Patient ID      : P0201
+ Name            : Zeynep Arslan
+ Urgency         : 1 - Critical
+ Arrival time    : 09:00 (minute 60)
+ Service time    : 30 min
+ Status          : TREATED
+ Treatment start : 09:00 (minute 60)
+ Waiting time    : 0 min
+ Treatment finish: 09:30 (minute 90)
+====================================================================================
+
+--------------------------------------------------------------------------------
+Shift time: 09:30 (minute 90) | Registered: 201 | Waiting: 41 | Scheduled: 157 | Treated: 3
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+Patient ID to look up: ====================================================================================
+ PATIENT DETAILS
+====================================================================================
+ Patient ID      : P0001
+ Name            : Busra Tekin
+ Urgency         : 1 - Critical
+ Arrival time    : 08:00 (minute 0)
+ Service time    : 30 min
+ Status          : TREATED
+ Treatment start : 08:00 (minute 0)
+ Waiting time    : 0 min
+ Treatment finish: 08:30 (minute 30)
+====================================================================================
+
+--------------------------------------------------------------------------------
+Shift time: 09:30 (minute 90) | Registered: 201 | Waiting: 41 | Scheduled: 157 | Treated: 3
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+Patient ID to look up: No patient found with ID 'P9999'.
+
+--------------------------------------------------------------------------------
+Shift time: 09:30 (minute 90) | Registered: 201 | Waiting: 41 | Scheduled: 157 | Treated: 3
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+Running the full-shift simulation for both policies on 201 registered patients ...
+========================================================================================================
+ POLICY COMPARISON: PRIORITY QUEUE vs FIFO QUEUE  (same patient stream, N = 201)
+ Priority policy   : Priority queue (urgency, then arrival time) - own binary heap
+ Priority queue    : Own binary min-heap (BinaryHeapPriorityQueue)
+ FIFO policy       : FIFO queue (arrival order) - algs4 Queue
+ FIFO queue        : algs4 Queue (linked-list FIFO)
+ Clock notation    : HH:MM = day of the shift; HH:MM+Nd = N day(s) after 08:00 (e.g. 02:10+2d).
+ Verification      : own binary heap matches algs4 MinPQ (order and waiting times): YES
+--------------------------------------------------------------------------------------------------------
+ Urgency  Label         Treated   PQ avg (min)  FIFO avg (min)    Diff avg    PQ max  FIFO max
+--------------------------------------------------------------------------------------------------------
+ 1        Critical           12          19.67          918.00     -898.33        61      1737
+ 2        Emergency          41         517.34         1085.27     -567.93       689      2194
+ 3        Urgent             52        1305.02         1239.25      +65.77      1471      2211
+ 4        Standard           57        2001.91         1162.00     +839.91      2056      2236
+ 5        Non-urgent         39        2406.23         1077.77    +1328.46      2524      2224
+--------------------------------------------------------------------------------------------------------
+ All patients                201        1478.91         1135.42     +343.48      2524      2236
+ Critical (levels 1-2)        53         404.66         1047.40     -642.74       689      2194
+--------------------------------------------------------------------------------------------------------
+ Change in average waiting time (negative percentage = priority queue is faster):
+   Level 1 (Critical  ) : 97.9% less
+   Level 2 (Emergency ) : 52.3% less
+   Level 3 (Urgent    ) : 5.3% more
+   Level 4 (Standard  ) : 72.3% more
+   Level 5 (Non-urgent) : 123.3% more
+   Critical levels 1-2    : 61.4% less
+   All patients           : 30.3% more
+--------------------------------------------------------------------------------------------------------
+ Interpretation:
+   - Critical patients (levels 1-2) wait 61.4% less on average under the priority queue.
+   - Non-urgent patients (level 5) wait 123.3% more on average: this is the intended trade-off.
+   - Total workload is identical; only the service order changes. Heap add/remove is O(log N),
+     while FIFO enqueue/dequeue is O(1), so the priority queue spends more time per operation.
+--------------------------------------------------------------------------------------------------------
+ Top 3 longest waits under the PRIORITY policy (algs4 Merge.sort, longest first):
+   P0006  Murat Celik          urgency 5  waited 2524 min (arrived 08:06, started 02:10+2d)
+   P0011  Mert Turan           urgency 5  waited 2515 min (arrived 08:20, started 02:15+2d)
+   P0017  Ismail Ozturk        urgency 5  waited 2515 min (arrived 08:30, started 02:25+2d)
+
+ Top 3 longest waits under the FIFO policy (algs4 Merge.sort, longest first):
+   P0200  Mustafa Demir        urgency 4  waited 2236 min (arrived 15:59, started 05:15+2d)
+   P0199  Busra Aslan          urgency 4  waited 2228 min (arrived 15:57, started 05:05+2d)
+   P0198  Ahmet Yildirim       urgency 5  waited 2224 min (arrived 15:56, started 05:00+2d)
+========================================================================================================
+
+--------------------------------------------------------------------------------
+Shift time: 09:30 (minute 90) | Registered: 201 | Waiting: 41 | Scheduled: 157 | Treated: 3
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+Goodbye.

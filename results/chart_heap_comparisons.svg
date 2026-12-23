@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="Own binary heap: measured comparator calls grow like N log N">
+<rect x="0" y="0" width="960" height="560" fill="#ffffff"/>
+<rect x="0" y="0" width="960" height="6" fill="#1f5fa8"/>
+<text x="40.0" y="38.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21.0" font-weight="bold" fill="#22262b" text-anchor="start">Own binary heap: measured comparator calls grow like N log N</text>
+<text x="40.0" y="62.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="normal" fill="#5b6470" text-anchor="start">Comparator calls counted by BinaryHeapPriorityQueue for insert-all + remove-all, compared with the reference curve c * N * log2(N).</text>
+<rect x="560.0" y="72.0" width="14" height="10" fill="#1f5fa8" rx="2"/>
+<text x="580.0" y="81.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="normal" fill="#22262b" text-anchor="start">Measured comparator calls (own heap)</text>
+<rect x="560.0" y="87.0" width="14" height="10" fill="#c0392b" rx="2"/>
+<text x="580.0" y="96.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="normal" fill="#22262b" text-anchor="start">Reference c * N * log2(N), c = 1.76</text>
+<rect x="86" y="114" width="824" height="360" fill="#fbfcfd" stroke="#e3e6ea" stroke-width="1"/>
+<line x1="86" y1="474.0" x2="910" y2="474.0" stroke="#e3e6ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="76.0" y="478.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="end">0</text>
+<line x1="86" y1="402.0" x2="910" y2="402.0" stroke="#e3e6ea" stroke-width="1"/>
+<text x="76.0" y="406.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="end">400000</text>
+<line x1="86" y1="330.0" x2="910" y2="330.0" stroke="#e3e6ea" stroke-width="1"/>
+<text x="76.0" y="334.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="end">800000</text>
+<line x1="86" y1="258.0" x2="910" y2="258.0" stroke="#e3e6ea" stroke-width="1"/>
+<text x="76.0" y="262.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="end">1200000</text>
+<line x1="86" y1="186.0" x2="910" y2="186.0" stroke="#e3e6ea" stroke-width="1"/>
+<text x="76.0" y="190.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="end">1600000</text>
+<line x1="86" y1="114.0" x2="910" y2="114.0" stroke="#e3e6ea" stroke-width="1"/>
+<text x="76.0" y="118.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="end">2000000</text>
+<line x1="86" y1="114" x2="86" y2="474" stroke="#3b3f45" stroke-width="1.5"/>
+<line x1="86" y1="474" x2="910" y2="474" stroke="#3b3f45" stroke-width="1.5"/>
+<polyline fill="none" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="8 5" points="86.0,470.8 223.3,467.1 360.7,458.9 498.0,441.2 635.3,403.3 772.7,322.6 910.0,150.9"/>
+<polyline fill="none" stroke="#1f5fa8" stroke-width="2.5" stroke-linejoin="round" points="86.0,471.0 223.3,467.2 360.7,459.0 498.0,441.1 635.3,402.5 772.7,319.3 910.0,141.8"/>
+<circle cx="86.0" cy="471.0" r="4.5" fill="#ffffff" stroke="#1f5fa8" stroke-width="2.5"/>
+<text x="86.0" y="459.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#1f5fa8" text-anchor="middle">16890</text>
+<line x1="86.0" y1="474" x2="86.0" y2="479" stroke="#3b3f45" stroke-width="1.5"/>
+<text x="86.0" y="494.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#22262b" text-anchor="middle">1000</text>
+<circle cx="223.3" cy="467.2" r="4.5" fill="#ffffff" stroke="#1f5fa8" stroke-width="2.5"/>
+<text x="223.3" y="455.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#1f5fa8" text-anchor="middle">37668</text>
+<line x1="223.3" y1="474" x2="223.3" y2="479" stroke="#3b3f45" stroke-width="1.5"/>
+<text x="223.3" y="494.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#22262b" text-anchor="middle">2000</text>
+<circle cx="360.7" cy="459.0" r="4.5" fill="#ffffff" stroke="#1f5fa8" stroke-width="2.5"/>
+<text x="360.7" y="447.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#1f5fa8" text-anchor="middle">83410</text>
+<line x1="360.7" y1="474" x2="360.7" y2="479" stroke="#3b3f45" stroke-width="1.5"/>
+<text x="360.7" y="494.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#22262b" text-anchor="middle">4000</text>
+<circle cx="498.0" cy="441.1" r="4.5" fill="#ffffff" stroke="#1f5fa8" stroke-width="2.5"/>
+<text x="498.0" y="429.1" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#1f5fa8" text-anchor="middle">182850</text>
+<line x1="498.0" y1="474" x2="498.0" y2="479" stroke="#3b3f45" stroke-width="1.5"/>
+<text x="498.0" y="494.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#22262b" text-anchor="middle">8000</text>
+<circle cx="635.3" cy="402.5" r="4.5" fill="#ffffff" stroke="#1f5fa8" stroke-width="2.5"/>
+<text x="635.3" y="390.5" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#1f5fa8" text-anchor="middle">397488</text>
+<line x1="635.3" y1="474" x2="635.3" y2="479" stroke="#3b3f45" stroke-width="1.5"/>
+<text x="635.3" y="494.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#22262b" text-anchor="middle">16000</text>
+<circle cx="772.7" cy="319.3" r="4.5" fill="#ffffff" stroke="#1f5fa8" stroke-width="2.5"/>
+<text x="772.7" y="307.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#1f5fa8" text-anchor="middle">859358</text>
+<line x1="772.7" y1="474" x2="772.7" y2="479" stroke="#3b3f45" stroke-width="1.5"/>
+<text x="772.7" y="494.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#22262b" text-anchor="middle">32000</text>
+<circle cx="910.0" cy="141.8" r="4.5" fill="#ffffff" stroke="#1f5fa8" stroke-width="2.5"/>
+<text x="910.0" y="129.8" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#1f5fa8" text-anchor="middle">1845833</text>
+<line x1="910.0" y1="474" x2="910.0" y2="479" stroke="#3b3f45" stroke-width="1.5"/>
+<text x="910.0" y="494.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#22262b" text-anchor="middle">64000</text>
+<text x="28.0" y="294.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13.0" font-weight="bold" fill="#5b6470" text-anchor="middle" transform="rotate(-90.0 28.0 294.0)">Comparator calls</text>
+<text x="498.0" y="538.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13.0" font-weight="bold" fill="#5b6470" text-anchor="middle">Number of patients N (logarithmic spacing, each step doubles N)</text>
+<text x="40.0" y="554.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="normal" fill="#5b6470" text-anchor="start">Source: results/benchmark_results.csv (column ownHeapComparisons). A near-constant ratio measured / (N log2 N) confirms O(N log N) total, O(log N) per operation.</text>
+</svg>

@@ -1,0 +1,94 @@
+================================================================================
+  HOSPITAL PATIENT PRIORITY MANAGEMENT SYSTEM
+  Data Structures - Individual Term Project (Project 5)
+  Priority queue (urgency, then arrival time) vs. ordinary FIFO queue
+================================================================================
+Structures in use: algs4 MinPQ, Queue, SeparateChainingHashST (HashST role),
+                   own BinaryHeapPriorityQueue, algs4 Merge, algs4 MaxPQ, Comparator.
+
+=== DEFAULT DATASET LOADED ===
+Source: data\patients.csv
+Patients loaded: 200 (validated; duplicate IDs are rejected)
+Urgency distribution: 1-Critical=11, 2-Emergency=41, 3-Urgent=52, 4-Standard=57, 5-Non-urgent=39
+Arrival window: 08:00 to 15:59 (minutes 0..479 after 08:00)
+At shift time 08:00: 2 patient(s) already waiting, 198 scheduled to arrive later.
+Tip: use option 3 for the waiting list, 4 to treat patients, 8 to compare policies.
+
+--------------------------------------------------------------------------------
+Shift time: 08:00 (minute 0) | Registered: 200 | Waiting: 2 | Scheduled: 198 | Treated: 0
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+Running the full-shift simulation for both policies on 200 registered patients ...
+========================================================================================================
+ POLICY COMPARISON: PRIORITY QUEUE vs FIFO QUEUE  (same patient stream, N = 200)
+ Priority policy   : Priority queue (urgency, then arrival time) - own binary heap
+ Priority queue    : Own binary min-heap (BinaryHeapPriorityQueue)
+ FIFO policy       : FIFO queue (arrival order) - algs4 Queue
+ FIFO queue        : algs4 Queue (linked-list FIFO)
+ Clock notation    : HH:MM = day of the shift; HH:MM+Nd = N day(s) after 08:00 (e.g. 02:10+2d).
+ Verification      : own binary heap matches algs4 MinPQ (order and waiting times): YES
+--------------------------------------------------------------------------------------------------------
+ Urgency  Label         Treated   PQ avg (min)  FIFO avg (min)    Diff avg    PQ max  FIFO max
+--------------------------------------------------------------------------------------------------------
+ 1        Critical           11          24.18          944.64     -920.45        71      1707
+ 2        Emergency          41         476.37         1061.12     -584.76       659      2164
+ 3        Urgent             52        1275.02         1212.71      +62.31      1441      2181
+ 4        Standard           57        1971.91         1135.68     +836.23      2026      2206
+ 5        Non-urgent         39        2376.23         1053.15    +1323.08      2494      2194
+--------------------------------------------------------------------------------------------------------
+ All patients                200        1455.85         1113.83     +342.02      2494      2206
+ Critical (levels 1-2)        52         380.71         1036.48     -655.77       659      2164
+--------------------------------------------------------------------------------------------------------
+ Change in average waiting time (negative percentage = priority queue is faster):
+   Level 1 (Critical  ) : 97.4% less
+   Level 2 (Emergency ) : 55.1% less
+   Level 3 (Urgent    ) : 5.1% more
+   Level 4 (Standard  ) : 73.6% more
+   Level 5 (Non-urgent) : 125.6% more
+   Critical levels 1-2    : 63.3% less
+   All patients           : 30.7% more
+--------------------------------------------------------------------------------------------------------
+ Interpretation:
+   - Critical patients (levels 1-2) wait 63.3% less on average under the priority queue.
+   - Non-urgent patients (level 5) wait 125.6% more on average: this is the intended trade-off.
+   - Total workload is identical; only the service order changes. Heap add/remove is O(log N),
+     while FIFO enqueue/dequeue is O(1), so the priority queue spends more time per operation.
+--------------------------------------------------------------------------------------------------------
+ Top 3 longest waits under the PRIORITY policy (algs4 Merge.sort, longest first):
+   P0006  Murat Celik          urgency 5  waited 2494 min (arrived 08:06, started 01:40+2d)
+   P0011  Mert Turan           urgency 5  waited 2485 min (arrived 08:20, started 01:45+2d)
+   P0017  Ismail Ozturk        urgency 5  waited 2485 min (arrived 08:30, started 01:55+2d)
+
+ Top 3 longest waits under the FIFO policy (algs4 Merge.sort, longest first):
+   P0200  Mustafa Demir        urgency 4  waited 2206 min (arrived 15:59, started 04:45+2d)
+   P0199  Busra Aslan          urgency 4  waited 2198 min (arrived 15:57, started 04:35+2d)
+   P0198  Ahmet Yildirim       urgency 5  waited 2194 min (arrived 15:56, started 04:30+2d)
+========================================================================================================
+
+--------------------------------------------------------------------------------
+Shift time: 08:00 (minute 0) | Registered: 200 | Waiting: 2 | Scheduled: 198 | Treated: 0
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+Goodbye.

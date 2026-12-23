@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="Average waiting time by urgency level - priority queue vs FIFO">
+<rect x="0" y="0" width="960" height="560" fill="#ffffff"/>
+<rect x="0" y="0" width="960" height="6" fill="#1f5fa8"/>
+<text x="40.0" y="38.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21.0" font-weight="bold" fill="#22262b" text-anchor="start">Average waiting time by urgency level - priority queue vs FIFO</text>
+<text x="40.0" y="62.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="normal" fill="#5b6470" text-anchor="start">Triage cuts waiting for critical and emergency patients; lower-urgency patients wait longer (intended trade-off).</text>
+<rect x="590.0" y="72.0" width="14" height="10" fill="#1f5fa8" rx="2"/>
+<text x="610.0" y="81.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="normal" fill="#22262b" text-anchor="start">Priority queue (own binary heap)</text>
+<rect x="590.0" y="87.0" width="14" height="10" fill="#e07b1a" rx="2"/>
+<text x="610.0" y="96.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="normal" fill="#22262b" text-anchor="start">FIFO queue (algs4 Queue)</text>
+<rect x="86" y="114" width="824" height="360" fill="#fbfcfd" stroke="#e3e6ea" stroke-width="1"/>
+<line x1="86" y1="474.0" x2="910" y2="474.0" stroke="#e3e6ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="76.0" y="478.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="end">0</text>
+<line x1="86" y1="402.0" x2="910" y2="402.0" stroke="#e3e6ea" stroke-width="1"/>
+<text x="76.0" y="406.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="end">500</text>
+<line x1="86" y1="330.0" x2="910" y2="330.0" stroke="#e3e6ea" stroke-width="1"/>
+<text x="76.0" y="334.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="end">1000</text>
+<line x1="86" y1="258.0" x2="910" y2="258.0" stroke="#e3e6ea" stroke-width="1"/>
+<text x="76.0" y="262.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="end">1500</text>
+<line x1="86" y1="186.0" x2="910" y2="186.0" stroke="#e3e6ea" stroke-width="1"/>
+<text x="76.0" y="190.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="end">2000</text>
+<line x1="86" y1="114.0" x2="910" y2="114.0" stroke="#e3e6ea" stroke-width="1"/>
+<text x="76.0" y="118.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="end">2500</text>
+<line x1="86" y1="114" x2="86" y2="474" stroke="#3b3f45" stroke-width="1.5"/>
+<line x1="86" y1="474" x2="910" y2="474" stroke="#3b3f45" stroke-width="1.5"/>
+<text x="76.0" y="106.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="bold" fill="#5b6470" text-anchor="end">min</text>
+<rect x="109.4" y="470.5" width="54.0" height="3.5" fill="#1f5fa8" rx="2"/>
+<rect x="173.4" y="338.0" width="54.0" height="136.0" fill="#e07b1a" rx="2"/>
+<text x="136.4" y="464.5" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="bold" fill="#22262b" text-anchor="middle">24.2</text>
+<text x="200.4" y="332.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="bold" fill="#22262b" text-anchor="middle">944.6</text>
+<text x="168.4" y="494.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13.0" font-weight="bold" fill="#22262b" text-anchor="middle">Level 1</text>
+<text x="168.4" y="511.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="normal" fill="#5b6470" text-anchor="middle">Critical</text>
+<rect x="274.2" y="405.4" width="54.0" height="68.6" fill="#1f5fa8" rx="2"/>
+<rect x="338.2" y="321.2" width="54.0" height="152.8" fill="#e07b1a" rx="2"/>
+<text x="301.2" y="399.4" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="bold" fill="#22262b" text-anchor="middle">476.4</text>
+<text x="365.2" y="315.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="bold" fill="#22262b" text-anchor="middle">1061.1</text>
+<text x="333.2" y="494.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13.0" font-weight="bold" fill="#22262b" text-anchor="middle">Level 2</text>
+<text x="333.2" y="511.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="normal" fill="#5b6470" text-anchor="middle">Emergency</text>
+<rect x="439.0" y="290.4" width="54.0" height="183.6" fill="#1f5fa8" rx="2"/>
+<rect x="503.0" y="299.4" width="54.0" height="174.6" fill="#e07b1a" rx="2"/>
+<text x="466.0" y="284.4" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="bold" fill="#22262b" text-anchor="middle">1275.0</text>
+<text x="530.0" y="293.4" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="bold" fill="#22262b" text-anchor="middle">1212.7</text>
+<text x="498.0" y="494.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13.0" font-weight="bold" fill="#22262b" text-anchor="middle">Level 3</text>
+<text x="498.0" y="511.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="normal" fill="#5b6470" text-anchor="middle">Urgent</text>
+<rect x="603.8" y="190.0" width="54.0" height="284.0" fill="#1f5fa8" rx="2"/>
+<rect x="667.8" y="310.5" width="54.0" height="163.5" fill="#e07b1a" rx="2"/>
+<text x="630.8" y="184.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="bold" fill="#22262b" text-anchor="middle">1971.9</text>
+<text x="694.8" y="304.5" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="bold" fill="#22262b" text-anchor="middle">1135.7</text>
+<text x="662.8" y="494.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13.0" font-weight="bold" fill="#22262b" text-anchor="middle">Level 4</text>
+<text x="662.8" y="511.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="normal" fill="#5b6470" text-anchor="middle">Standard</text>
+<rect x="768.6" y="131.8" width="54.0" height="342.2" fill="#1f5fa8" rx="2"/>
+<rect x="832.6" y="322.3" width="54.0" height="151.7" fill="#e07b1a" rx="2"/>
+<text x="795.6" y="125.8" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="bold" fill="#22262b" text-anchor="middle">2376.2</text>
+<text x="859.6" y="316.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="bold" fill="#22262b" text-anchor="middle">1053.2</text>
+<text x="827.6" y="494.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13.0" font-weight="bold" fill="#22262b" text-anchor="middle">Level 5</text>
+<text x="827.6" y="511.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="normal" fill="#5b6470" text-anchor="middle">Non-urgent</text>
+<line x1="86.0" y1="474.0" x2="910.0" y2="474.0" stroke="#3b3f45" stroke-width="1.5"/>
+<text x="28.0" y="294.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13.0" font-weight="bold" fill="#5b6470" text-anchor="middle" transform="rotate(-90.0 28.0 294.0)">Average waiting time (minutes)</text>
+<text x="498.0" y="538.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13.0" font-weight="bold" fill="#5b6470" text-anchor="middle">Urgency level (1 = Critical ... 5 = Non-urgent)</text>
+<text x="40.0" y="554.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="normal" fill="#5b6470" text-anchor="start">Dataset: 200 patients (data/patients.csv, seed 2026); one doctor; average waiting time = treatment start - arrival.</text>
+</svg>

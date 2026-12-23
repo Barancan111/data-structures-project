@@ -1,0 +1,22 @@
+Running Hospital Patient Priority Management System tests ...
+================================================================================
+[PASS] 01 - Patient validation, status transitions and service times
+[PASS] 02 - PatientComparator, ArrivalComparator and WaitingTimeComparator ordering
+[PASS] 03 - Own binary heap returns patients in priority order
+[PASS] 04 - Own binary heap: resizing, duplicates, clear and underflow
+[PASS] 05 - Own binary heap: snapshotInOrder is non-destructive
+[PASS] 06 - Own binary heap agrees with algs4 MinPQ on random data
+[PASS] 07 - FIFO queue returns patients in arrival order
+[PASS] 08 - Crafted simulation: priority queue vs FIFO waiting times
+[PASS] 09 - Simulation statistics, empty input and edge cases
+[PASS] 10 - HospitalPrioritySystem workflow: register, look up, treat, load
+[PASS] 11 - Interactive system matches the batch simulation engine
+[PASS] 12 - Policy comparison on the generated dataset
+[PASS] 13 - Generated dataset properties and data/patients.csv
+[PASS] 14 - CSV reader: valid, headerless, empty and round-trip files
+[PASS] 15 - CSV reader: malformed input and missing file
+[PASS] 16 - ReportService: Merge.sort ordering and MaxPQ top-k
+[PASS] 17 - Performance benchmark smoke test
+================================================================================
+Tests passed: 17, failed: 0, total: 17
+Total test-suite execution time: 0.37 s (includes one benchmark smoke run)

@@ -1,0 +1,138 @@
+================================================================================
+  HOSPITAL PATIENT PRIORITY MANAGEMENT SYSTEM
+  Data Structures - Individual Term Project (Project 5)
+  Priority queue (urgency, then arrival time) vs. ordinary FIFO queue
+================================================================================
+Structures in use: algs4 MinPQ, Queue, SeparateChainingHashST (HashST role),
+                   own BinaryHeapPriorityQueue, algs4 Merge, algs4 MaxPQ, Comparator.
+
+=== DEFAULT DATASET LOADED ===
+Source: data\patients.csv
+Patients loaded: 200 (validated; duplicate IDs are rejected)
+Urgency distribution: 1-Critical=11, 2-Emergency=41, 3-Urgent=52, 4-Standard=57, 5-Non-urgent=39
+Arrival window: 08:00 to 15:59 (minutes 0..479 after 08:00)
+At shift time 08:00: 2 patient(s) already waiting, 198 scheduled to arrive later.
+Tip: use option 3 for the waiting list, 4 to treat patients, 8 to compare policies.
+
+--------------------------------------------------------------------------------
+Shift time: 08:00 (minute 0) | Registered: 200 | Waiting: 2 | Scheduled: 198 | Treated: 0
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 'abc' is not a valid whole number. Please try again.
+Enter your choice: Please enter a number between 0 and 10.
+Enter your choice: 
+CSV file path [data\patients.csv]: Could not read file 'data\does_not_exist.csv': file not found.
+
+--------------------------------------------------------------------------------
+Shift time: 08:00 (minute 0) | Registered: 200 | Waiting: 2 | Scheduled: 198 | Treated: 0
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+CSV file path [data\patients.csv]: Invalid dataset: Duplicate patient ID in dataset: P9001
+
+--------------------------------------------------------------------------------
+Shift time: 08:00 (minute 0) | Registered: 200 | Waiting: 2 | Scheduled: 198 | Treated: 0
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+CSV file path [data\patients.csv]: Invalid dataset: Invalid CSV at line 3: Urgency must be between 1 and 5, but was 9.
+
+--------------------------------------------------------------------------------
+Shift time: 08:00 (minute 0) | Registered: 200 | Waiting: 2 | Scheduled: 198 | Treated: 0
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+Patient ID to look up: No patient found with ID 'P9999'.
+
+--------------------------------------------------------------------------------
+Shift time: 08:00 (minute 0) | Registered: 200 | Waiting: 2 | Scheduled: 198 | Treated: 0
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+--- Register a new patient ---
+Patient ID (e.g. P0201): Patient name: Urgency (1=Critical, 2=Emergency, 3=Urgent, 4=Standard, 5=Non-urgent): Current shift time is 08:00 (minute 0).
+Arrival time in minutes from 08:00 [press Enter for now = 0]: Registration failed: A patient with ID P0001 is already registered.
+
+--------------------------------------------------------------------------------
+Shift time: 08:00 (minute 0) | Registered: 200 | Waiting: 2 | Scheduled: 198 | Treated: 0
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+Patient ID to look up: No patient found with ID 'Zzz'.
+
+--------------------------------------------------------------------------------
+Shift time: 08:00 (minute 0) | Registered: 200 | Waiting: 2 | Scheduled: 198 | Treated: 0
+--------------------------------------------------------------------------------
+ 1. Load patients from a CSV file
+ 2. Register a new patient
+ 3. Show the waiting list (priority order)
+ 4. Treat the next patient
+ 5. Look up a patient by ID
+ 6. Show the treated-patient log
+ 7. Session report (treated patients and waiting times)
+ 8. Compare priority queue vs. FIFO queue (full-shift simulation)
+ 9. Generate a random patient dataset
+10. Run the performance benchmark
+ 0. Exit
+Enter your choice: 
+Goodbye.
