@@ -15,23 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Generates the SVG charts used in the technical report directly from real program output:
- * <ul>
- *   <li>{@code chart_wait_by_urgency.svg} - priority queue vs FIFO average waiting time per
- *       urgency level (computed with {@link PolicyComparison} on the bundled dataset);</li>
- *   <li>{@code chart_queue_processing.svg} - insert-all + remove-all time of the own binary
- *       heap, algs4 MinPQ and FIFO queue for growing N (from {@code benchmark_results.csv});</li>
- *   <li>{@code chart_simulation_time.svg} - end-to-end simulation time, priority vs FIFO;</li>
- *   <li>{@code chart_heap_comparisons.svg} - measured comparator calls of the own heap vs.
- *       the theoretical reference curve c * N * log2(N).</li>
- * </ul>
- *
- * <p>Usage: {@code BenchmarkChartGenerator [patientsCsv] [benchmarkCsv] [outputDirectory]}
- * <br>Defaults: {@code data/patients.csv}, {@code results/benchmark_results.csv}, {@code results}.</p>
- */
 public final class BenchmarkChartGenerator {
-
     private static final String FONT = "Segoe UI, Arial, Helvetica, sans-serif";
     private static final String PRIORITY_COLOR = "#1f5fa8";
     private static final String FIFO_COLOR = "#e07b1a";
@@ -54,7 +38,6 @@ public final class BenchmarkChartGenerator {
     private BenchmarkChartGenerator() {
     }
 
-    /** One row of benchmark_results.csv (subset of columns used for charts). */
     static final class BenchmarkRow {
         int n;
         double ownInsertMs;
@@ -111,10 +94,6 @@ public final class BenchmarkChartGenerator {
         Files.write(path, svg.getBytes(StandardCharsets.UTF_8));
     }
 
-    // ------------------------------------------------------------------
-    // Chart 1: average waiting time per urgency level
-    // ------------------------------------------------------------------
-
     static String waitByUrgencyChart(ComparisonResult comparison) {
         SimulationResult priority = comparison.getPriorityResult();
         SimulationResult fifo = comparison.getFifoResult();
@@ -168,7 +147,6 @@ public final class BenchmarkChartGenerator {
             text(sb, center, bottom + 37, Patient.urgencyLabel(level), 12, "middle", "normal", MUTED_COLOR);
         }
 
-        // X axis line
         append(sb, String.format(Locale.ROOT,
                 "<line x1=\"%.1f\" y1=\"%.1f\" x2=\"%.1f\" y2=\"%.1f\" stroke=\"%s\" stroke-width=\"1.5\"/>%n",
                 left, bottom, right, bottom, AXIS_COLOR));
@@ -187,10 +165,6 @@ public final class BenchmarkChartGenerator {
     private static String urgencyTitle(int level) {
         return "Level " + level;
     }
-
-    // ------------------------------------------------------------------
-    // Chart 2: queue processing time (insert + remove)
-    // ------------------------------------------------------------------
 
     static String queueProcessingChart(List<BenchmarkRow> rows) {
         double[] own = new double[rows.size()];
@@ -227,10 +201,6 @@ public final class BenchmarkChartGenerator {
         return sb.toString();
     }
 
-    // ------------------------------------------------------------------
-    // Chart 3: end-to-end simulation time
-    // ------------------------------------------------------------------
-
     static String simulationTimeChart(List<BenchmarkRow> rows) {
         double[] priority = new double[rows.size()];
         double[] fifo = new double[rows.size()];
@@ -261,10 +231,6 @@ public final class BenchmarkChartGenerator {
         endSvg(sb);
         return sb.toString();
     }
-
-    // ------------------------------------------------------------------
-    // Chart 4: comparator calls of the own heap vs. N log N
-    // ------------------------------------------------------------------
 
     static String heapComparisonsChart(List<BenchmarkRow> rows) {
         double[] measured = new double[rows.size()];
@@ -307,10 +273,6 @@ public final class BenchmarkChartGenerator {
         return sb.toString();
     }
 
-    // ------------------------------------------------------------------
-    // Drawing helpers
-    // ------------------------------------------------------------------
-
     private static void startSvg(StringBuilder sb, String title, String subtitle) {
         append(sb, String.format(Locale.ROOT,
                 "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"%d\" height=\"%d\" viewBox=\"0 0 %d %d\" role=\"img\" aria-label=\"%s\">%n",
@@ -320,7 +282,7 @@ public final class BenchmarkChartGenerator {
         append(sb, String.format(Locale.ROOT,
                 "<rect x=\"0\" y=\"0\" width=\"%d\" height=\"6\" fill=\"%s\"/>%n", WIDTH, PRIORITY_COLOR));
         text(sb, 40, 38, title, 21, "start", "bold", TEXT_COLOR);
-        // Simple wrap for long subtitles: split at " | " or just place as one line (font 12.5 fits 960px width).
+
         text(sb, 40, 62, subtitle, 12, "start", "normal", MUTED_COLOR);
     }
 
@@ -334,7 +296,6 @@ public final class BenchmarkChartGenerator {
         text(sb, x + 20, y + 9, label, 12, "start", "normal", TEXT_COLOR);
     }
 
-    /** Draws horizontal grid lines, y-axis tick labels and the vertical axis. */
     private static void drawGrid(StringBuilder sb, double yMin, double yMax, int tickCount, String numberFormat, String unit) {
         append(sb, String.format(Locale.ROOT,
                 "<rect x=\"%d\" y=\"%d\" width=\"%d\" height=\"%d\" fill=\"#fbfcfd\" stroke=\"%s\" stroke-width=\"1\"/>%n",
@@ -351,7 +312,7 @@ public final class BenchmarkChartGenerator {
         append(sb, String.format(Locale.ROOT,
                 "<line x1=\"%d\" y1=\"%d\" x2=\"%d\" y2=\"%d\" stroke=\"%s\" stroke-width=\"1.5\"/>%n",
                 PLOT_LEFT, PLOT_TOP, PLOT_LEFT, PLOT_BOTTOM, AXIS_COLOR));
-        // X axis baseline
+
         append(sb, String.format(Locale.ROOT,
                 "<line x1=\"%d\" y1=\"%d\" x2=\"%d\" y2=\"%d\" stroke=\"%s\" stroke-width=\"1.5\"/>%n",
                 PLOT_LEFT, PLOT_BOTTOM, PLOT_RIGHT, PLOT_BOTTOM, AXIS_COLOR));
@@ -381,10 +342,6 @@ public final class BenchmarkChartGenerator {
         return points.toString();
     }
 
-    /**
-     * Draws one data series as a polyline with circular markers, the N labels on the x axis
-     * and optional value labels at every marker.
-     */
     private static void drawSeries(StringBuilder sb, List<BenchmarkRow> rows, double[] values, double yMax,
                                    String color, double labelOffset, boolean drawXTicks, boolean showLabels) {
         double plotHeight = PLOT_BOTTOM - PLOT_TOP;
@@ -410,10 +367,6 @@ public final class BenchmarkChartGenerator {
         }
     }
 
-    // ------------------------------------------------------------------
-    // Parsing and formatting helpers
-    // ------------------------------------------------------------------
-
     static List<BenchmarkRow> readBenchmarkCsv(Path path) throws IOException {
         if (!Files.exists(path)) {
             throw new IOException("Benchmark CSV not found: " + path.toAbsolutePath()
@@ -428,7 +381,7 @@ public final class BenchmarkChartGenerator {
                 continue;
             }
             if (!headerSeen) {
-                headerSeen = true;   // skip header
+                headerSeen = true;
                 continue;
             }
             String[] parts = line.split(",");

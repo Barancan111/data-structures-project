@@ -8,23 +8,10 @@ import hospital.model.WaitingTimeComparator;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Report helpers that order treated patients by waiting time.
- * Demonstrates two different approaches:
- * <ul>
- *   <li>complete ordering with the algs4 Merge sort (O(n log n), stable), and</li>
- *   <li>top-k longest waits with the algs4 MaxPQ (O(n + k log n)).</li>
- * </ul>
- */
 public final class ReportService {
-
     private ReportService() {
     }
 
-    /**
-     * Wrapper whose natural ordering is "longest waiting time first" so that the
-     * Comparable-based algs4 sorting algorithms can be used directly.
-     */
     private static final class WaitingTimeEntry implements Comparable<WaitingTimeEntry> {
         private final Patient patient;
 
@@ -46,10 +33,6 @@ public final class ReportService {
         }
     }
 
-    /**
-     * Returns the treated patients sorted by waiting time, longest wait first
-     * (ties: more urgent first, then patient ID). Uses algs4 Merge.sort.
-     */
     public static List<Patient> longestWaitsFirst(List<Patient> treatedPatients) {
         if (treatedPatients == null) {
             throw new IllegalArgumentException("Patient list must not be null.");
@@ -62,7 +45,7 @@ public final class ReportService {
             }
             entries[i] = new WaitingTimeEntry(patient);
         }
-        Merge.sort(entries);                     // algs4 top-down mergesort: O(n log n)
+        Merge.sort(entries);
         List<Patient> ordered = new ArrayList<>(entries.length);
         for (WaitingTimeEntry entry : entries) {
             ordered.add(entry.patient);
@@ -70,10 +53,6 @@ public final class ReportService {
         return ordered;
     }
 
-    /**
-     * Returns the up-to-k longest waiting treated patients using algs4 MaxPQ.
-     * Ties are resolved by urgency (more urgent first) and then patient ID.
-     */
     public static List<Patient> topLongestWaits(List<Patient> treatedPatients, int k) {
         if (treatedPatients == null) {
             throw new IllegalArgumentException("Patient list must not be null.");

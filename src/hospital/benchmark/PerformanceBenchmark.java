@@ -23,34 +23,11 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Empirical performance evaluation for the Hospital Patient Priority Management System.
- *
- * <p>For several dataset sizes N the benchmark measures (median of repeated trials):
- * <ul>
- *   <li>insert-all and remove-all time of the student's {@link BinaryHeapPriorityQueue};</li>
- *   <li>insert-all and remove-all time of the library {@link Algs4MinPQAdapter};</li>
- *   <li>add-all and remove-all time of the FIFO {@link FifoPatientQueue};</li>
- *   <li>the time of a complete priority-policy simulation and a complete FIFO simulation;</li>
- *   <li>the number of comparator calls made by the student's heap (to verify O(log n)
- *       comparisons per operation and O(n log n) overall).</li>
- * </ul>
- *
- * <p>Timing uses the algs4 {@link Stopwatch}, whose resolution is one millisecond. To get
- * meaningful numbers for small and medium N, every measurement is repeated several times
- * inside one stopwatch window (the number of repetitions is chosen so that roughly
- * {@value #TARGET_WORK} queue operations are executed), and the elapsed time is divided by
- * the number of repetitions. The reported value is the median over all trials.</p>
- *
- * <p>Results are printed as a table and written to {@code results/benchmark_results.csv}.</p>
- */
 public final class PerformanceBenchmark {
-
     public static final int[] DEFAULT_SIZES = {1_000, 2_000, 4_000, 8_000, 16_000, 32_000, 64_000};
     public static final int DEFAULT_TRIALS = 5;
     public static final String DEFAULT_OUTPUT = "results/benchmark_results.csv";
 
-    /** Target number of element operations per measurement window (n * repeats). */
     static final int TARGET_WORK = 120_000;
     static final int MAX_REPEATS = 250;
 
@@ -60,7 +37,6 @@ public final class PerformanceBenchmark {
     private PerformanceBenchmark() {
     }
 
-    /** One benchmark row: median timings (milliseconds) for a dataset of size n. */
     public static final class Row {
         public final int n;
         public final double ownInsertMs;
@@ -103,15 +79,6 @@ public final class PerformanceBenchmark {
         long ownHeapComparisons;
     }
 
-    /**
-     * Runs the benchmark.
-     *
-     * @param sizes     dataset sizes N (each must be >= 1)
-     * @param trials    number of timed repetitions per size (median is reported; must be >= 1)
-     * @param csvOutput optional CSV output path; may be null
-     * @param out       stream for the console table; may be null to suppress output
-     * @return one row per requested size
-     */
     public static List<Row> run(int[] sizes, int trials, Path csvOutput, PrintStream out) {
         if (sizes == null || sizes.length == 0) {
             throw new IllegalArgumentException("At least one dataset size is required.");
@@ -176,7 +143,6 @@ public final class PerformanceBenchmark {
         return rows;
     }
 
-    /** Number of inner repetitions used to amortize the millisecond resolution of Stopwatch. */
     static int repeatsFor(int n) {
         int repeats = (TARGET_WORK + n - 1) / n;
         if (repeats < 1) {
@@ -188,7 +154,6 @@ public final class PerformanceBenchmark {
     private static TrialResult runTrial(List<Patient> patients, int repeats) {
         TrialResult result = new TrialResult();
 
-        // 1) Student-written binary heap: time building, then time draining the built heaps.
         BinaryHeapPriorityQueue[] ownHeaps = new BinaryHeapPriorityQueue[repeats];
         Stopwatch watch = new Stopwatch();
         for (int r = 0; r < repeats; r++) {
@@ -213,7 +178,6 @@ public final class PerformanceBenchmark {
         result.ownRemoveMs = watch.elapsedTime() * 1000.0 / repeats;
         result.ownHeapComparisons = comparisons;
 
-        // 2) Library algs4 MinPQ through the same PatientQueue interface.
         Algs4MinPQAdapter[] libraryHeaps = new Algs4MinPQAdapter[repeats];
         watch = new Stopwatch();
         for (int r = 0; r < repeats; r++) {
@@ -235,7 +199,6 @@ public final class PerformanceBenchmark {
         }
         result.algs4RemoveMs = watch.elapsedTime() * 1000.0 / repeats;
 
-        // 3) Library algs4 Queue (FIFO).
         FifoPatientQueue[] fifoQueues = new FifoPatientQueue[repeats];
         watch = new Stopwatch();
         for (int r = 0; r < repeats; r++) {
@@ -257,7 +220,6 @@ public final class PerformanceBenchmark {
         }
         result.fifoRemoveMs = watch.elapsedTime() * 1000.0 / repeats;
 
-        // 4) Full shift simulations (priority policy with the own heap vs. FIFO baseline).
         watch = new Stopwatch();
         int priorityTreated = 0;
         for (int r = 0; r < repeats; r++) {
@@ -344,7 +306,6 @@ public final class PerformanceBenchmark {
         }
     }
 
-    /** Runs the default benchmark and writes {@code results/benchmark_results.csv}. */
     public static List<Row> runDefault(PrintStream out) {
         return run(DEFAULT_SIZES, DEFAULT_TRIALS, Paths.get(DEFAULT_OUTPUT), out);
     }

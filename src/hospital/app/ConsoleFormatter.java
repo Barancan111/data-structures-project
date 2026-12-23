@@ -9,12 +9,7 @@ import hospital.model.PatientStatus;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Formats all console output of the application (tables and reports).
- * Numbers always use Locale.ROOT so that decimal separators are consistent.
- */
 public final class ConsoleFormatter {
-
     private ConsoleFormatter() {
     }
 
@@ -30,7 +25,6 @@ public final class ConsoleFormatter {
         return builder.toString();
     }
 
-    /** Shortens a text to width or pads it with spaces to exactly width characters. */
     private static String fit(String text, int width) {
         if (text.length() > width) {
             return width <= 2 ? text.substring(0, width) : text.substring(0, width - 2) + "..";
@@ -38,10 +32,6 @@ public final class ConsoleFormatter {
         return f("%-" + width + "s", text);
     }
 
-    /**
-     * Formats a minute offset from 08:00 as HH:MM (24-hour clock). When the simulated
-     * clock passes midnight a day suffix is added, e.g. 02:10+1d for minute 1090.
-     */
     public static String clock(int minute) {
         if (minute < 0) {
             throw new IllegalArgumentException("Minute must not be negative: " + minute);
@@ -56,10 +46,6 @@ public final class ConsoleFormatter {
     public static String urgencyText(int urgency) {
         return urgency + " - " + Patient.urgencyLabel(urgency);
     }
-
-    // ------------------------------------------------------------------
-    // Waiting list, treatment, lookup, log
-    // ------------------------------------------------------------------
 
     public static String formatWaitingList(List<Patient> waiting, int currentTime, int scheduledCount, int maxRows) {
         StringBuilder sb = new StringBuilder();
@@ -163,10 +149,6 @@ public final class ConsoleFormatter {
         return sb.toString();
     }
 
-    // ------------------------------------------------------------------
-    // Simulation summary
-    // ------------------------------------------------------------------
-
     public static String formatSimulationSummary(SimulationResult result, String title) {
         StringBuilder sb = new StringBuilder();
         sb.append(line('=', 96)).append('\n');
@@ -210,10 +192,6 @@ public final class ConsoleFormatter {
         sb.append(line('=', 96)).append('\n');
         return sb.toString();
     }
-
-    // ------------------------------------------------------------------
-    // Policy comparison
-    // ------------------------------------------------------------------
 
     public static String formatComparison(ComparisonResult comparison) {
         SimulationResult priority = comparison.getPriorityResult();
@@ -296,7 +274,6 @@ public final class ConsoleFormatter {
         }
     }
 
-    /** Returns e.g. "79.4% less", "12.5% more" or "unchanged" for priorityValue vs fifoValue. */
     public static String describeChange(double priorityValue, double fifoValue) {
         if (fifoValue == 0.0) {
             return priorityValue == 0.0 ? "unchanged" : "n/a (FIFO average is 0)";
@@ -308,7 +285,6 @@ public final class ConsoleFormatter {
         return percent < 0 ? f("%.1f%% less", -percent) : f("%.1f%% more", percent);
     }
 
-    /** A phrase for the interpretation block, e.g. "79.4% less" / "5.0% more". */
     public static String describeDifference(double priorityValue, double fifoValue) {
         return describeChange(priorityValue, fifoValue);
     }

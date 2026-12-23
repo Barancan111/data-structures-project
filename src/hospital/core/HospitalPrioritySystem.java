@@ -11,25 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Interactive emergency department waiting-room manager.
- *
- * <p>Data structures from the Princeton algs4 library:
- * <ul>
- *   <li>{@link MinPQ} with {@link PatientComparator} - the waiting room, ordered by
- *       urgency first and arrival time second (highest priority = min);</li>
- *   <li>{@link MinPQ} with {@link ArrivalComparator} - patients registered for a future
- *       arrival time (not admitted to the waiting room yet);</li>
- *   <li>{@link Queue} - FIFO log of treated patients;</li>
- *   <li>{@link SeparateChainingHashST} - hash symbol table ("HashST" role in the brief)
- *       mapping patient IDs to patient records for O(1) average lookup.</li>
- * </ul>
- *
- * <p>The clock starts at 08:00 (minute 0). Patients arrive when the clock reaches their
- * arrival time, and each treatment advances the clock by the urgency-dependent service time.
- */
 public final class HospitalPrioritySystem {
-
     private SeparateChainingHashST<String, Patient> records;
     private MinPQ<Patient> waitingRoom;
     private MinPQ<Patient> scheduledArrivals;
@@ -40,7 +22,6 @@ public final class HospitalPrioritySystem {
         clear();
     }
 
-    /** Trims and upper-cases a patient ID; rejects null or blank IDs. */
     public static String normalizeId(String id) {
         if (id == null) {
             throw new IllegalArgumentException("Patient ID must not be null.");
@@ -52,7 +33,6 @@ public final class HospitalPrioritySystem {
         return normalized;
     }
 
-    /** Removes all patients and resets the clock to 08:00. */
     public void clear() {
         records = new SeparateChainingHashST<>();
         waitingRoom = new MinPQ<>(new PatientComparator());
@@ -61,13 +41,6 @@ public final class HospitalPrioritySystem {
         clock = 0;
     }
 
-    /**
-     * Replaces the current state with a fresh copy of the given dataset.
-     * The whole list is validated first, so an invalid dataset leaves the current state
-     * untouched.
-     *
-     * @throws IllegalArgumentException if the list contains null, invalid data or duplicate IDs
-     */
     public void loadPatients(List<Patient> patients) {
         if (patients == null) {
             throw new IllegalArgumentException("Patient list must not be null.");
@@ -94,14 +67,6 @@ public final class HospitalPrioritySystem {
         admitArrivals();
     }
 
-    /**
-     * Registers one new patient. If the patient has already arrived by the current clock
-     * time, the patient enters the priority waiting room immediately; otherwise the
-     * patient waits in the scheduled-arrivals queue.
-     *
-     * @return the stored patient record
-     * @throws IllegalArgumentException if the patient is invalid or the ID already exists
-     */
     public Patient registerPatient(Patient patient) {
         if (patient == null) {
             throw new IllegalArgumentException("Patient must not be null.");
@@ -121,7 +86,6 @@ public final class HospitalPrioritySystem {
         return stored;
     }
 
-    /** Admits every scheduled patient whose arrival time has been reached. */
     private void admitArrivals() {
         while (!scheduledArrivals.isEmpty() && scheduledArrivals.min().getArrivalTime() <= clock) {
             Patient arriving = scheduledArrivals.delMin();
@@ -130,11 +94,6 @@ public final class HospitalPrioritySystem {
         }
     }
 
-    /**
-     * Treats the next patient in the waiting room (most urgent, then earliest arrival).
-     * If the waiting room is empty but future arrivals exist, the clock jumps to the next
-     * arrival. Returns null when there is nobody left to treat.
-     */
     public Patient treatNext() {
         admitArrivals();
         if (waitingRoom.isEmpty()) {
@@ -152,7 +111,6 @@ public final class HospitalPrioritySystem {
         return next;
     }
 
-    /** Current waiting room in priority order (algs4 MinPQ iterator returns ascending order). */
     public List<Patient> getWaitingList() {
         admitArrivals();
         List<Patient> ordered = new ArrayList<>(waitingRoom.size());
@@ -162,7 +120,6 @@ public final class HospitalPrioritySystem {
         return ordered;
     }
 
-    /** Treated patients in the order they were treated (FIFO log). */
     public List<Patient> getTreatedPatients() {
         List<Patient> ordered = new ArrayList<>(treatedLog.size());
         for (Patient patient : treatedLog) {
@@ -171,7 +128,6 @@ public final class HospitalPrioritySystem {
         return ordered;
     }
 
-    /** All registered patients sorted by arrival time (used for full-shift comparisons). */
     public List<Patient> getAllPatientsByArrival() {
         List<Patient> all = new ArrayList<>(records.size());
         for (String key : records.keys()) {
@@ -181,7 +137,6 @@ public final class HospitalPrioritySystem {
         return all;
     }
 
-    /** Fast lookup by ID; returns null when no such patient exists. */
     public Patient findPatient(String id) {
         if (id == null) {
             return null;
@@ -193,10 +148,6 @@ public final class HospitalPrioritySystem {
         return records.get(normalized);
     }
 
-    /**
-     * 1-based position of a waiting patient in priority order, or -1 if the patient is
-     * unknown, still scheduled, or already treated.
-     */
     public int getWaitingPosition(String id) {
         Patient patient = findPatient(id);
         if (patient == null) {
@@ -211,7 +162,6 @@ public final class HospitalPrioritySystem {
         return -1;
     }
 
-    /** Simulated clock in minutes since 08:00. */
     public int getCurrentTime() {
         return clock;
     }

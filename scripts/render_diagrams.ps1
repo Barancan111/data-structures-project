@@ -1,8 +1,3 @@
-# Renders the Mermaid diagram sources in docs\diagrams\*.mmd to PNG files using the public
-# mermaid.ink rendering service (requires internet). The rendered PNG files are committed to
-# the repository, so this script only needs to be re-run when a diagram source changes.
-#
-# Usage:  powershell -ExecutionPolicy Bypass -File scripts\render_diagrams.ps1
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $dir = Join-Path $root 'docs\diagrams'

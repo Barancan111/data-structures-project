@@ -7,12 +7,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Immutable outcome of one complete simulation run (or of the interactive session).
- * It stores the treated patients and the waiting-time statistics per urgency level.
- */
 public class SimulationResult {
-
     private final String policyName;
     private final String queueImplementation;
     private final List<Patient> treatedPatients;
@@ -23,11 +18,6 @@ public class SimulationResult {
     private final int maxWaitingTime;
     private final int completionTime;
 
-    /**
-     * @param policyName         description of the policy (e.g. "Priority queue")
-     * @param queueImplementation name of the queue implementation used
-     * @param treatedPatients    treated patients in the order they were treated
-     */
     public SimulationResult(String policyName, String queueImplementation, List<Patient> treatedPatients) {
         if (policyName == null || queueImplementation == null || treatedPatients == null) {
             throw new IllegalArgumentException("Policy name, implementation name and patient list are required.");
@@ -68,7 +58,6 @@ public class SimulationResult {
         return queueImplementation;
     }
 
-    /** Treated patients in treatment order (unmodifiable). */
     public List<Patient> getTreatedPatients() {
         return treatedPatients;
     }
@@ -77,13 +66,11 @@ public class SimulationResult {
         return treatedPatients.size();
     }
 
-    /** Number of treated patients at a given urgency level. */
     public int getCount(int urgency) {
         Patient.validateUrgency(urgency);
         return countByUrgency[urgency];
     }
 
-    /** Average waiting time (minutes) of treated patients at a given urgency level. */
     public double getAverageWait(int urgency) {
         Patient.validateUrgency(urgency);
         if (countByUrgency[urgency] == 0) {
@@ -92,13 +79,11 @@ public class SimulationResult {
         return (double) totalWaitByUrgency[urgency] / countByUrgency[urgency];
     }
 
-    /** Maximum waiting time (minutes) of treated patients at a given urgency level. */
     public int getMaxWait(int urgency) {
         Patient.validateUrgency(urgency);
         return maxWaitByUrgency[urgency];
     }
 
-    /** Number of treated patients whose urgency is in [from, to]. */
     public int getCount(int from, int to) {
         validateRange(from, to);
         int sum = 0;
@@ -108,7 +93,6 @@ public class SimulationResult {
         return sum;
     }
 
-    /** Average waiting time of treated patients whose urgency is in [from, to]. */
     public double getAverageWait(int from, int to) {
         validateRange(from, to);
         int count = 0;
@@ -120,7 +104,6 @@ public class SimulationResult {
         return count == 0 ? 0.0 : (double) sum / count;
     }
 
-    /** Maximum waiting time of treated patients whose urgency is in [from, to]. */
     public int getMaxWait(int from, int to) {
         validateRange(from, to);
         int max = 0;
@@ -142,7 +125,6 @@ public class SimulationResult {
         return totalWaitingTime;
     }
 
-    /** Time (minutes since 08:00) at which the last treatment finished. */
     public int getCompletionTime() {
         return completionTime;
     }

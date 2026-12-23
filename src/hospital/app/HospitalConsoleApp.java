@@ -20,11 +20,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
 
-/**
- * Menu-driven console user interface for the Hospital Patient Priority Management System.
- */
 public class HospitalConsoleApp {
-
     private static final String DEFAULT_DATASET = "data/patients.csv";
     private static final String DEFAULT_GENERATED_DATASET = "data/generated_patients.csv";
     private static final int WAITING_LIST_DISPLAY_LIMIT = 25;
@@ -83,10 +79,6 @@ public class HospitalConsoleApp {
         }
     }
 
-    // ------------------------------------------------------------------
-    // Startup / menu helpers
-    // ------------------------------------------------------------------
-
     private void printWelcome() {
         out.println("================================================================================");
         out.println("  HOSPITAL PATIENT PRIORITY MANAGEMENT SYSTEM");
@@ -129,10 +121,6 @@ public class HospitalConsoleApp {
         out.println("10. Run the performance benchmark");
         out.println(" 0. Exit");
     }
-
-    // ------------------------------------------------------------------
-    // Menu actions
-    // ------------------------------------------------------------------
 
     private void loadPatientsFromCsv() {
         String defaultPath = (loadedFile != null && Files.exists(Paths.get(loadedFile))) ? loadedFile : DEFAULT_DATASET;
@@ -356,10 +344,6 @@ public class HospitalConsoleApp {
             out.println("Benchmark failed: " + exception.getMessage());
         }
     }
-
-    // ------------------------------------------------------------------
-    // Input helpers (all return null when the input stream reaches EOF)
-    // ------------------------------------------------------------------
 
     private String readLine(String prompt) {
         out.print(prompt);

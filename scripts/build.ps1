@@ -1,5 +1,3 @@
-# Compiles all main and test sources into out\classes using the bundled algs4.jar.
-# Usage:  powershell -ExecutionPolicy Bypass -File scripts\build.ps1
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root

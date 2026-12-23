@@ -35,16 +35,7 @@ import java.util.Objects;
 import java.util.Random;
 import java.util.stream.Stream;
 
-/**
- * Self-contained test suite (no external test framework required).
- * Run with: {@code java -cp "out/classes;lib/algs4.jar" hospital.test.HospitalSystemTest}
- * from the project root directory.
- *
- * <p>It covers normal operations, edge cases, dataset requirements, the interactive
- * system, both simulation policies, reporting, CSV validation and the benchmark.</p>
- */
 public class HospitalSystemTest {
-
     private static int passed = 0;
     private static int failed = 0;
 
@@ -83,10 +74,6 @@ public class HospitalSystemTest {
         }
     }
 
-    // ------------------------------------------------------------------
-    // 1. Patient model,
-    // ------------------------------------------------------------------
-
     private static void testPatientValidation() {
         Patient patient = new Patient(" P001 ", " Ali Yilmaz ", 1, 10);
         assertEquals("P001", patient.getId(), "ID should be trimmed");
@@ -113,7 +100,6 @@ public class HospitalSystemTest {
         expectThrows(IllegalArgumentException.class, () -> new Patient("P002", null, 1, 0));
         expectThrows(IllegalArgumentException.class, () -> new Patient("P002", "X", 1, -1));
 
-        // Treatment before arrival must be rejected.
         expectThrows(IllegalArgumentException.class, () -> patient.markTreated(5));
         patient.markWaiting();
         assertEquals(PatientStatus.WAITING, patient.getStatus(), "markWaiting");
@@ -132,16 +118,12 @@ public class HospitalSystemTest {
         assertEquals(patient, copy, "equals compares IDs");
     }
 
-    // ------------------------------------------------------------------
-    // 2. Comparators
-    // ------------------------------------------------------------------
-
     private static void testComparatorOrdering() {
         Patient a = new Patient("P2", "A", 2, 10);
         Patient b = new Patient("P1", "B", 1, 50);
         Patient c = new Patient("P3", "C", 2, 5);
         Patient d = new Patient("P0", "D", 2, 10);
-        Patient e = new Patient("P2", "E", 2, 10);   // same key as a for PatientComparator
+        Patient e = new Patient("P2", "E", 2, 10);
 
         PatientComparator priority = new PatientComparator();
         check(priority.compare(b, a) < 0, "lower urgency value comes first");
@@ -158,25 +140,23 @@ public class HospitalSystemTest {
         byArrival.sort(arrival);
         assertIdList(byArrival, "P3", "P0", "P2", "P2", "P1");
 
-        Patient w1 = treated("A1", "A", 3, 0, 20);   // wait 20
-        Patient w2 = treated("B1", "B", 3, 0, 30);   // wait 30
-        Patient w3 = treated("C1", "C", 1, 0, 30);   // wait 30, more urgent
-        Patient w4 = treated("D1", "D", 4, 0, 10);   // wait 10
+        Patient w1 = treated("A1", "A", 3, 0, 20);
+        Patient w2 = treated("B1", "B", 3, 0, 30);
+        Patient w3 = treated("C1", "C", 1, 0, 30);
+        Patient w4 = treated("D1", "D", 4, 0, 10);
 
         WaitingTimeComparator waiting = new WaitingTimeComparator();
-        // MaxPQ removes the "greatest" element first, so a longer wait must compare as greater.
+
         check(waiting.compare(w1, w4) > 0, "longer wait must be greater (removed first by MaxPQ)");
         check(waiting.compare(w2, w1) > 0, "30 min wait is greater than 20 min wait");
         check(waiting.compare(w3, w2) > 0, "equal wait: more urgent patient is greater (comes first)");
         check(waiting.compare(w2, w3) < 0, "equal wait: less urgent patient is smaller");
         check(waiting.compare(w2, w2) == 0, "same patient is equal");
 
-        // Ascending natural order is therefore the reverse of the report order.
         List<Patient> ascending = new ArrayList<>(List.of(w1, w2, w3, w4));
         ascending.sort(waiting);
         assertIdList(ascending, "D1", "A1", "B1", "C1");
 
-        // MaxPQ returns them longest-wait-first.
         edu.princeton.cs.algs4.MaxPQ<Patient> maxPQ = new edu.princeton.cs.algs4.MaxPQ<>(waiting);
         for (Patient patient : List.of(w1, w2, w3, w4)) {
             maxPQ.insert(patient);
@@ -187,10 +167,6 @@ public class HospitalSystemTest {
         }
         assertEquals(List.of("C1", "B1", "A1", "D1"), removalOrder, "MaxPQ removal order");
     }
-
-    // ------------------------------------------------------------------
-    // 3-6. Student-written binary heap
-    // ------------------------------------------------------------------
 
     private static void testOwnHeapPriorityOrder() {
         Random random = new Random(7);
@@ -235,14 +211,12 @@ public class HospitalSystemTest {
     private static void testOwnHeapResizingAndDuplicates() {
         BinaryHeapPriorityQueue heap = new BinaryHeapPriorityQueue(new PatientComparator());
 
-        // 300 patients with equal urgency and arrival: order is determined by ID.
         for (int i = 0; i < 300; i++) {
             heap.add(new Patient(String.format(Locale.ROOT, "Q%03d", i), "Same Key", 3, 10));
         }
         assertEquals(300, heap.size(), "size after growth");
         check(heap.isMinHeapOrdered(), "heap ordered after growth");
 
-        // Remove 295 --> the backing array shrinks below its initial size and grows back later.
         for (int i = 0; i < 295; i++) {
             assertEquals(String.format(Locale.ROOT, "Q%03d", i), heap.removeNext().getId(), "order during shrink " + i);
         }
@@ -258,7 +232,6 @@ public class HospitalSystemTest {
         }
         check(heap.isEmpty(), "heap must be empty");
 
-        // Inserting the same object several times is allowed (duplicate keys).
         Patient duplicate = new Patient("Z1", "Duplicate", 2, 5);
         heap.add(duplicate);
         heap.add(duplicate);
@@ -313,7 +286,6 @@ public class HospitalSystemTest {
         BinaryHeapPriorityQueue ownHeap = new BinaryHeapPriorityQueue(new PatientComparator());
         Algs4MinPQAdapter libraryHeap = new Algs4MinPQAdapter(new PatientComparator());
         for (int i = 0; i < 300; i++) {
-            // Only 5 urgency levels and 50 arrival values: many equal keys / ties.
             Patient patient = new Patient(String.format(Locale.ROOT, "R%03d", i), "Random " + i,
                     1 + random.nextInt(5), random.nextInt(50));
             ownHeap.add(patient);
@@ -336,10 +308,6 @@ public class HospitalSystemTest {
         }
         check(ownHeap.isEmpty() && libraryHeap.isEmpty(), "both queues must empty together");
     }
-
-    // ------------------------------------------------------------------
-    // 7. FIFO queue
-    // ------------------------------------------------------------------
 
     private static void testFifoQueue() {
         FifoPatientQueue fifo = new FifoPatientQueue();
@@ -375,12 +343,7 @@ public class HospitalSystemTest {
         check(fifo.implementationName().contains("Queue"), "implementation name should mention Queue");
     }
 
-    // ------------------------------------------------------------------
-    // 8. Crafted simulation scenario
-    // ------------------------------------------------------------------
-
     private static void testCraftedSimulation() {
-        // Urgency -> service time: 1->30, 2->20, 3->15, 4->10, 5->5.
         Patient p1 = new Patient("P1", "Standard One", 4, 0);
         Patient p2 = new Patient("P2", "Critical Two", 1, 10);
         Patient p3 = new Patient("P3", "Emergency Three", 2, 20);
@@ -394,10 +357,9 @@ public class HospitalSystemTest {
                 new Algs4MinPQAdapter(new PatientComparator()), "Priority (algs4 MinPQ)");
         SimulationResult fifo = SimulationEngine.run(stream, new FifoPatientQueue(), "FIFO");
 
-        // Priority treatment order: P1 (u4,a0), P2 (u1,a10), P3 (u2,a20), P5 (u3,a5), P4 (u5,a0).
         assertIdList(priority.getTreatedPatients(), "P1", "P2", "P3", "P5", "P4");
         assertWaitSequence(priority, 0, 0, 20, 55, 75);
-        // FIFO treatment order: P1 (a0), P4 (a0), P5 (a5), P2 (a10), P3 (a20).
+
         assertIdList(fifo.getTreatedPatients(), "P1", "P4", "P5", "P2", "P3");
         assertWaitSequence(fifo, 0, 10, 10, 20, 40);
 
@@ -408,26 +370,19 @@ public class HospitalSystemTest {
         assertEquals(30.0, priority.getOverallAverageWait(), 1e-9, "priority overall average");
         assertEquals(16.0, fifo.getOverallAverageWait(), 1e-9, "FIFO overall average");
 
-        // Critical patients = urgency levels 1-2.
         assertEquals(2, priority.getCount(1, 2), "critical count");
         assertEquals(10.0, priority.getAverageWait(1, 2), 1e-9, "priority critical average");
         assertEquals(20, priority.getMaxWait(1, 2), "priority critical max");
         assertEquals(30.0, fifo.getAverageWait(1, 2), 1e-9, "FIFO critical average");
         assertEquals(40, fifo.getMaxWait(1, 2), "FIFO critical max");
 
-        // Level 1 patient waited 0 under priority and 20 under FIFO.
         assertEquals(0.0, priority.getAverageWait(1), 1e-9, "priority level 1 average");
         assertEquals(20.0, fifo.getAverageWait(1), 1e-9, "FIFO level 1 average");
         assertEquals(0, priority.getMaxWait(1), "priority level 1 max");
         assertEquals(20, fifo.getMaxWait(1), "FIFO level 1 max");
     }
 
-    // ------------------------------------------------------------------
-    // 9. Statistics and edge cases
-    // ------------------------------------------------------------------
-
     private static void testSimulationStatisticsAndEdgeCases() {
-        // Empty stream.
         SimulationResult empty = SimulationEngine.run(List.of(), new FifoPatientQueue(), "empty");
         assertEquals(0, empty.getTreatedCount(), "empty treated count");
         assertEquals(0.0, empty.getOverallAverageWait(), 1e-9, "empty overall average");
@@ -442,7 +397,6 @@ public class HospitalSystemTest {
         assertEquals(0.0, empty.getAverageWait(1, 2), 1e-9, "empty critical average");
         assertEquals(0, empty.getMaxWait(1, 2), "empty critical max");
 
-        // Single patient arriving at minute 15 with urgency 2 (service 20).
         Patient solo = new Patient("S1", "Solo", 2, 15);
         SimulationResult single = SimulationEngine.run(List.of(solo),
                 new BinaryHeapPriorityQueue(new PatientComparator()), "single");
@@ -455,7 +409,6 @@ public class HospitalSystemTest {
         assertEquals(0.0, single.getAverageWait(2), 1e-9, "single avg");
         assertEquals(PatientStatus.SCHEDULED, solo.getStatus(), "simulation must not modify original patients");
 
-        // Invalid arguments.
         BinaryHeapPriorityQueue dirtyQueue = new BinaryHeapPriorityQueue(new PatientComparator());
         dirtyQueue.add(new Patient("D1", "Dirty", 1, 0));
         expectThrows(IllegalArgumentException.class, () -> SimulationEngine.run(List.of(), dirtyQueue, "dirty queue"));
@@ -463,10 +416,9 @@ public class HospitalSystemTest {
         expectThrows(IllegalArgumentException.class, () -> SimulationEngine.run(List.of(), null, "null queue"));
         expectThrows(IllegalArgumentException.class, () -> SimulationEngine.run(List.of(), new FifoPatientQueue(), "  "));
 
-        // Manual statistics check.
-        Patient a = treated("A", "Alpha", 1, 0, 0);    // wait 0,  finish 30
-        Patient b = treated("B", "Beta", 1, 0, 30);    // wait 30, finish 60
-        Patient c = treated("C", "Gamma", 3, 10, 60);  // wait 50, finish 75
+        Patient a = treated("A", "Alpha", 1, 0, 0);
+        Patient b = treated("B", "Beta", 1, 0, 30);
+        Patient c = treated("C", "Gamma", 3, 10, 60);
         SimulationResult manual = new SimulationResult("manual", "test", List.of(a, b, c));
         assertEquals(2, manual.getCount(1), "count level 1");
         assertEquals(15.0, manual.getAverageWait(1), 1e-9, "average level 1");
@@ -484,7 +436,6 @@ public class HospitalSystemTest {
         assertEquals(50, manual.getOverallMaxWait(), "overall max");
         assertEquals(75, manual.getCompletionTime(), "completion time");
 
-        // Untreated patient cannot be part of a simulation result.
         expectThrows(IllegalArgumentException.class,
                 () -> new SimulationResult("x", "y", List.of(new Patient("U1", "Untreated", 1, 0))));
         expectThrows(IllegalArgumentException.class, () -> manual.getAverageWait(0, 3));
@@ -493,24 +444,18 @@ public class HospitalSystemTest {
         expectThrows(IllegalArgumentException.class, () -> manual.getCount(0));
     }
 
-    // ------------------------------------------------------------------
-    // 10. Interactive HospitalPrioritySystem
-    // ------------------------------------------------------------------
-
     private static void testHospitalSystemWorkflow() {
         HospitalPrioritySystem system = new HospitalPrioritySystem();
         assertEquals(0, system.getRegisteredCount(), "new system registered");
         assertEquals(0, system.getCurrentTime(), "new system clock");
         assertNull(system.treatNext(), "empty system has nobody to treat");
 
-        // Walk-in patient at minute 0 (urgency 4 -> service 10).
         Patient walkIn = system.registerPatient(new Patient("p0101", "Ayse Kaya", 4, 0));
         assertEquals("P0101", walkIn.getId(), "stored ID normalized to upper case");
         assertEquals(PatientStatus.WAITING, walkIn.getStatus(), "arrival 0 is waiting at clock 0");
         assertEquals(1, system.getWaitingPosition("p0101"), "walk-in position");
         assertTrue(system.findPatient("P0101") == walkIn, "lookup returns stored record");
 
-        // Future arrival (urgency 1 -> service 30).
         Patient future = system.registerPatient(new Patient("P0102", "Mehmet Demir", 1, 15));
         assertEquals(PatientStatus.SCHEDULED, future.getStatus(), "future patient is SCHEDULED");
         assertEquals(2, system.getRegisteredCount(), "registered count");
@@ -526,7 +471,6 @@ public class HospitalSystemTest {
         expectThrows(IllegalArgumentException.class,
                 () -> system.registerPatient(new Patient("p0101", "Duplicate", 1, 0)));
 
-        // Treat P0101: start 0, wait 0, finish 10; P0102 is still scheduled.
         Patient t1 = system.treatNext();
         assertEquals("P0101", t1.getId(), "first treated");
         assertEquals(0, t1.getWaitingTime(), "P0101 wait");
@@ -535,25 +479,21 @@ public class HospitalSystemTest {
         assertEquals(0, system.getWaitingCount(), "waiting empty after first");
         assertEquals(PatientStatus.SCHEDULED, future.getStatus(), "P0102 not admitted yet");
 
-        // New walk-in arriving exactly at the current clock (minute 10, urgency 5 -> 5 min).
         Patient walkIn2 = system.registerPatient(new Patient("P0103", "Can Aksoy", 5, 10));
         assertEquals(PatientStatus.WAITING, walkIn2.getStatus(), "arrival == clock is waiting");
         assertEquals(1, system.getWaitingPosition("P0103"), "walk-in 2 position");
 
-        // Treat P0103: start 10, wait 0, finish 15. Clock reaches P0102's arrival.
         Patient t2 = system.treatNext();
         assertEquals("P0103", t2.getId(), "second treated");
         assertEquals(0, t2.getWaitingTime(), "P0103 wait");
         assertEquals(15, system.getCurrentTime(), "clock after P0103");
 
-        // Now P0102 is admitted and treated immediately: start 15, wait 0, finish 45.
         Patient t3 = system.treatNext();
         assertEquals("P0102", t3.getId(), "third treated");
         assertEquals(PatientStatus.TREATED, future.getStatus(), "P0102 treated");
         assertEquals(0, t3.getWaitingTime(), "P0102 wait");
         assertEquals(45, system.getCurrentTime(), "clock after P0102");
 
-        // Patient with arrival in the past (40 <= clock 45) enters the waiting room immediately.
         Patient past = system.registerPatient(new Patient("P0104", "Deniz Polat", 3, 40));
         assertEquals(PatientStatus.WAITING, past.getStatus(), "arrival in the past is waiting now");
         Patient later = system.registerPatient(new Patient("P0105", "Elif Kaya", 1, 50));
@@ -566,7 +506,6 @@ public class HospitalSystemTest {
         assertEquals(5, t4.getWaitingTime(), "P0104 waited 45 - 40 = 5");
         assertEquals(60, system.getCurrentTime(), "clock after P0104");
 
-        // Clock is 60, so P0105 (arrival 50) is admitted and waits 10 minutes.
         Patient t5 = system.treatNext();
         assertEquals("P0105", t5.getId(), "fifth treated");
         assertEquals(10, t5.getWaitingTime(), "P0105 waited 60 - 50 = 10");
@@ -574,13 +513,11 @@ public class HospitalSystemTest {
         assertNull(system.treatNext(), "nobody left");
         assertEquals(5, system.getTreatedCount(), "five treated in total");
 
-        // A bad load (duplicate IDs) must not change the current state.
         List<Patient> duplicates = List.of(new Patient("X1", "A", 1, 0), new Patient(" x1 ", "B", 2, 5));
         expectThrows(IllegalArgumentException.class, () -> system.loadPatients(duplicates));
         assertEquals(5, system.getRegisteredCount(), "state preserved after failed load");
         assertEquals(5, system.getTreatedCount(), "treated log preserved after failed load");
 
-        // A valid load replaces everything and resets the clock.
         system.loadPatients(List.of(new Patient("N1", "New One", 3, 20), new Patient("N2", "New Two", 1, 5)));
         assertEquals(2, system.getRegisteredCount(), "registered after reload");
         assertEquals(0, system.getCurrentTime(), "clock reset to 0");
@@ -588,11 +525,11 @@ public class HospitalSystemTest {
         assertEquals(2, system.getScheduledCount(), "both scheduled");
         assertEquals(0, system.getTreatedCount(), "treated log cleared");
 
-        Patient n2 = system.treatNext();   // clock jumps to 5, N2 service 30 -> finish 35
+        Patient n2 = system.treatNext();
         assertEquals("N2", n2.getId(), "N2 treated first");
         assertEquals(0, n2.getWaitingTime(), "N2 wait");
         assertEquals(35, system.getCurrentTime(), "clock after N2");
-        Patient n1 = system.treatNext();   // N1 arrived at 20, starts at 35, waits 15, service 15 -> finish 50
+        Patient n1 = system.treatNext();
         assertEquals("N1", n1.getId(), "N1 treated second");
         assertEquals(15, n1.getWaitingTime(), "N1 wait = 35 - 20");
         assertEquals(50, system.getCurrentTime(), "clock after N1");
@@ -602,10 +539,6 @@ public class HospitalSystemTest {
         assertEquals(0, system.getRegisteredCount(), "clear registered");
         assertEquals(0, system.getCurrentTime(), "clear clock");
     }
-
-    // ------------------------------------------------------------------
-    // 11. Interactive system vs. simulation engine
-    // ------------------------------------------------------------------
 
     private static void testHospitalSystemMatchesEngine() {
         List<Patient> dataset = PatientDatasetGenerator.generate(200, 2026L);
@@ -634,10 +567,6 @@ public class HospitalSystemTest {
                 .mapToInt(Patient::getWaitingTime).average().orElse(0.0), 1e-9, "same overall average wait");
     }
 
-    // ------------------------------------------------------------------
-    // 12. Policy comparison on the generated dataset
-    // ------------------------------------------------------------------
-
     private static void testPolicyComparisonOnDataset() {
         List<Patient> dataset = PatientDatasetGenerator.generate(200, 2026L);
         ComparisonResult comparison = PolicyComparison.compare(dataset);
@@ -653,7 +582,6 @@ public class HospitalSystemTest {
             assertEquals(priority.getCount(level), fifo.getCount(level), "same patients per level " + level);
         }
 
-        // Priority queue must help critical patients on this dataset.
         assertTrue(priority.getAverageWait(1, 2) < fifo.getAverageWait(1, 2),
                 "priority policy should reduce average wait of critical patients");
         assertTrue(priority.getMaxWait(1, 2) < fifo.getMaxWait(1, 2),
@@ -661,22 +589,16 @@ public class HospitalSystemTest {
         assertTrue(priority.getAverageWait(5) > fifo.getAverageWait(5),
                 "non-urgent patients should wait longer under the priority policy");
 
-        // The input dataset objects must remain untouched.
         for (Patient patient : dataset) {
             assertEquals(PatientStatus.SCHEDULED, patient.getStatus(), "dataset patient must stay SCHEDULED");
         }
 
-        // Empty comparison.
         ComparisonResult empty = PolicyComparison.compare(List.of());
         assertEquals(0, empty.getPriorityResult().getTreatedCount(), "empty priority run");
         assertEquals(0, empty.getFifoResult().getTreatedCount(), "empty FIFO run");
         assertTrue(empty.isPriorityMatchesAlgs4(), "empty results match");
         assertEquals(0.0, empty.getPriorityResult().getOverallAverageWait(), 1e-9, "empty average");
     }
-
-    // ------------------------------------------------------------------
-    // 13. Generated dataset
-    // ------------------------------------------------------------------
 
     private static void testGeneratedDatasetProperties() throws Exception {
         List<Patient> hundred = PatientDatasetGenerator.generate(100, 123L);
@@ -695,7 +617,6 @@ public class HospitalSystemTest {
             assertEquals(PatientStatus.SCHEDULED, patient.getStatus(), "generated status");
         }
 
-        // Determinism: the same seed gives exactly the same records.
         List<Patient> repeat = PatientDatasetGenerator.generate(100, 123L);
         for (int i = 0; i < 100; i++) {
             assertEquals(hundred.get(i).getId(), repeat.get(i).getId(), "deterministic ID " + i);
@@ -717,7 +638,6 @@ public class HospitalSystemTest {
         expectThrows(IllegalArgumentException.class, () -> PatientDatasetGenerator.generate(0, 1L));
         expectThrows(IllegalArgumentException.class, () -> PatientDatasetGenerator.generate(-5, 1L));
 
-        // The dataset shipped in the repository must satisfy the brief (>= 100 records).
         Path dataFile = Paths.get("data/patients.csv");
         assertTrue(Files.exists(dataFile), "data/patients.csv is missing - run the generator first");
         List<Patient> fromFile = PatientCsvReader.read(dataFile);
@@ -731,10 +651,6 @@ public class HospitalSystemTest {
             previous = patient.getArrivalTime();
         }
     }
-
-    // ------------------------------------------------------------------
-    // 14-15. CSV reader
-    // ------------------------------------------------------------------
 
     private static void testCsvReaderValid() throws Exception {
         Path temp = Files.createTempDirectory("hospital-csv-valid-");
@@ -752,7 +668,6 @@ public class HospitalSystemTest {
             assertEquals(5, patients.get(2).getUrgency(), "last urgency");
             assertEquals(479, patients.get(2).getArrivalTime(), "last arrival");
 
-            // File without a header row.
             Path headerless = temp.resolve("headerless.csv");
             Files.write(headerless, "P010,Can Aksoy,2,10\n".getBytes(StandardCharsets.UTF_8));
             List<Patient> one = PatientCsvReader.read(headerless);
@@ -760,12 +675,10 @@ public class HospitalSystemTest {
             assertEquals("P010", one.get(0).getId(), "headerless ID");
             assertEquals(2, one.get(0).getUrgency(), "headerless urgency");
 
-            // Empty file -> empty list.
             Path empty = temp.resolve("empty.csv");
             Files.write(empty, new byte[0]);
             assertTrue(PatientCsvReader.read(empty).isEmpty(), "empty CSV should give an empty list");
 
-            // Writer/reader round trip.
             Path written = temp.resolve("nested").resolve("generated.csv");
             List<Patient> original = PatientDatasetGenerator.generate(25, 77L);
             PatientDatasetGenerator.writeCsv(written, original);
@@ -813,21 +726,17 @@ public class HospitalSystemTest {
                 "expected message containing '" + expectedFragment + "' but was: " + exception.getMessage());
     }
 
-    // ------------------------------------------------------------------
-    // 16. ReportService
-    // ------------------------------------------------------------------
-
     private static void testReportServiceOrdering() {
-        Patient a = treated("A", "Ann", 3, 0, 20);    // wait 20
-        Patient b = treated("B", "Bob", 1, 5, 35);    // wait 30, urgency 1
-        Patient c = treated("C", "Cem", 5, 0, 30);    // wait 30, urgency 5
-        Patient d = treated("D", "Dan", 2, 10, 20);   // wait 10
-        Patient e = treated("E", "Ece", 1, 0, 0);     // wait 0
+        Patient a = treated("A", "Ann", 3, 0, 20);
+        Patient b = treated("B", "Bob", 1, 5, 35);
+        Patient c = treated("C", "Cem", 5, 0, 30);
+        Patient d = treated("D", "Dan", 2, 10, 20);
+        Patient e = treated("E", "Ece", 1, 0, 0);
         List<Patient> input = new ArrayList<>(List.of(a, b, c, d, e));
 
         List<Patient> ordered = ReportService.longestWaitsFirst(input);
         assertIdList(ordered, "B", "C", "A", "D", "E");
-        assertIdList(input, "A", "B", "C", "D", "E");   // original list not modified
+        assertIdList(input, "A", "B", "C", "D", "E");
 
         assertIdList(ReportService.topLongestWaits(input, 2), "B", "C");
         assertIdList(ReportService.topLongestWaits(input, 10), "B", "C", "A", "D", "E");
@@ -839,10 +748,6 @@ public class HospitalSystemTest {
         expectThrows(IllegalArgumentException.class, () -> ReportService.topLongestWaits(input, -1));
         expectThrows(IllegalArgumentException.class, () -> ReportService.longestWaitsFirst(null));
     }
-
-    // ------------------------------------------------------------------
-    // 17. Benchmark smoke test
-    // ------------------------------------------------------------------
 
     private static void testBenchmarkSmoke() throws Exception {
         Path temp = Files.createTempDirectory("hospital-benchmark-");
@@ -879,10 +784,6 @@ public class HospitalSystemTest {
             deleteDirectory(temp);
         }
     }
-
-    // ------------------------------------------------------------------
-    // Helpers
-    // ------------------------------------------------------------------
 
     private static void run(String name, TestCase test) {
         try {
@@ -933,11 +834,9 @@ public class HospitalSystemTest {
                 try {
                     Files.delete(path);
                 } catch (IOException ignored) {
-                    // best-effort cleanup of temporary test files
                 }
             });
         } catch (IOException ignored) {
-            // best-effort cleanup of temporary test files
         }
     }
 

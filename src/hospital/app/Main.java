@@ -2,11 +2,7 @@ package hospital.app;
 
 import java.util.Scanner;
 
-/**
- * Application entry point for the Hospital Patient Priority Management System.
- */
 public final class Main {
-
     private Main() {
     }
 

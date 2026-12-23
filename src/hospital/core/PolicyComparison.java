@@ -8,13 +8,7 @@ import hospital.structures.FifoPatientQueue;
 
 import java.util.List;
 
-/**
- * Runs the required comparison: priority queue vs. ordinary FIFO queue on the same
- * patient stream. The priority policy is executed with the student-written binary heap,
- * with the algs4 MinPQ as an equivalence check, and the FIFO baseline uses algs4 Queue.
- */
 public final class PolicyComparison {
-
     private PolicyComparison() {
     }
 

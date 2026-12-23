@@ -1,5 +1,3 @@
-# Compiles the project and starts the interactive console application.
-# Usage:  powershell -ExecutionPolicy Bypass -File scripts\run_app.ps1
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root

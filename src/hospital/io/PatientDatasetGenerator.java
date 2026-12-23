@@ -14,25 +14,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Random;
 
-/**
- * Deterministic simulated patient generator (included as required by the project brief).
- *
- * <p>Usage: {@code PatientDatasetGenerator [count] [outputCsv] [seed]}
- * <br>Defaults: 200 patients, {@code data/patients.csv}, seed 2026.</p>
- *
- * <p>Generation rules:
- * <ul>
- *   <li>IDs are P0001, P0002, ... in arrival order;</li>
- *   <li>arrival times are uniformly random minutes in [0, 479] and sorted
- *       (the simulated emergency department shift runs from 08:00 to 16:00);</li>
- *   <li>urgency distribution: 8% critical (1), 17% emergency (2), 25% urgent (3),
- *       30% standard (4), 20% non-urgent (5);</li>
- *   <li>names are drawn from fixed first/last name lists (ASCII, no diacritics);</li>
- *   <li>the same seed always produces exactly the same dataset.</li>
- * </ul>
- */
 public final class PatientDatasetGenerator {
-
     public static final int DEFAULT_COUNT = 200;
     public static final long DEFAULT_SEED = 2026L;
     public static final int SHIFT_LENGTH_MINUTES = 480;
@@ -54,7 +36,6 @@ public final class PatientDatasetGenerator {
     private PatientDatasetGenerator() {
     }
 
-    /** Generates {@code count} reproducible simulated patients sorted by arrival time. */
     public static List<Patient> generate(int count, long seed) {
         if (count < 1) {
             throw new IllegalArgumentException("Number of patients must be at least 1: " + count);
@@ -81,21 +62,20 @@ public final class PatientDatasetGenerator {
     private static int randomUrgency(Random random) {
         int value = random.nextInt(100);
         if (value < 8) {
-            return 1;    // 8%  Critical
+            return 1;
         }
         if (value < 25) {
-            return 2;    // 17% Emergency
+            return 2;
         }
         if (value < 50) {
-            return 3;    // 25% Urgent
+            return 3;
         }
         if (value < 80) {
-            return 4;    // 30% Standard
+            return 4;
         }
-        return 5;        // 20% Non-urgent
+        return 5;
     }
 
-    /** Writes patients to a UTF-8 CSV file (creating parent directories when needed). */
     public static void writeCsv(Path path, List<Patient> patients) throws IOException {
         if (path == null || patients == null) {
             throw new IllegalArgumentException("Output path and patient list are required.");

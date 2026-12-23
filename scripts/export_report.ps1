@@ -1,12 +1,3 @@
-# Exports docs\Technical_Report.md to a self-contained HTML file and a printable PDF.
-#
-# Requirements:
-#   - Pandoc 3.x (https://pandoc.org/installing.html). The script looks for `pandoc` on PATH
-#     or in the PANDOC environment variable, e.g.
-#         $env:PANDOC = 'C:\tools\pandoc\pandoc.exe'
-#   - Microsoft Edge or Google Chrome (used in headless mode to print the PDF).
-#
-# Usage:  powershell -ExecutionPolicy Bypass -File scripts\export_report.ps1
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
@@ -25,8 +16,6 @@ $css  = Join-Path $root 'docs\report.css'
 $html = Join-Path $root 'docs\Technical_Report.html'
 $pdf  = Join-Path $root 'docs\Technical_Report.pdf'
 
-# gfm_auto_identifiers makes heading anchors match the GitHub-style links in the report's
-# hand-written table of contents. --embed-resources inlines the CSS, PNG diagrams and SVG charts.
 & $pandoc $md `
     --from 'markdown+gfm_auto_identifiers+pipe_tables+task_lists' `
     --to html5 `
@@ -57,14 +46,11 @@ $url = 'file:///' + ($html -replace '\\', '/')
 $profileDir = Join-Path $env:TEMP ('report_pdf_profile_' + [Guid]::NewGuid().ToString('N'))
 $stdoutLog = Join-Path $env:TEMP ('report_pdf_stdout_' + [Guid]::NewGuid().ToString('N') + '.txt')
 $stderrLog = Join-Path $env:TEMP ('report_pdf_stderr_' + [Guid]::NewGuid().ToString('N') + '.txt')
-# Quotes are embedded because the project path may contain spaces ("Varsayılan Proje").
 $browserArgs = @(
     '--headless=new', '--disable-gpu', '--no-sandbox', '--no-pdf-header-footer', '--no-first-run',
     "--user-data-dir=`"$profileDir`"", '--virtual-time-budget=10000',
     "--print-to-pdf=`"$pdf`"", "`"$url`""
 )
-# Start-Process + redirected streams avoids Windows PowerShell turning headless-browser diagnostic
-# messages on stderr into terminating errors.
 $proc = Start-Process -FilePath $browser -ArgumentList $browserArgs -Wait -PassThru -WindowStyle Hidden `
     -RedirectStandardOutput $stdoutLog -RedirectStandardError $stderrLog
 Remove-Item $stdoutLog, $stderrLog -Force -ErrorAction SilentlyContinue

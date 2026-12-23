@@ -4,11 +4,7 @@ import hospital.model.Patient;
 
 import java.util.List;
 
-/**
- * Holds the results of the required policy comparison on one patient stream.
- */
 public class ComparisonResult {
-
     private final SimulationResult priorityResult;
     private final SimulationResult fifoResult;
     private final SimulationResult algs4PriorityResult;
@@ -25,27 +21,22 @@ public class ComparisonResult {
         this.priorityMatchesAlgs4 = sameTreatmentOutcome(priorityResult, algs4PriorityResult);
     }
 
-    /** Result of the priority policy using the student-written binary heap. */
     public SimulationResult getPriorityResult() {
         return priorityResult;
     }
 
-    /** Result of the ordinary FIFO policy using algs4 Queue. */
     public SimulationResult getFifoResult() {
         return fifoResult;
     }
 
-    /** Result of the priority policy using the library algs4 MinPQ (verification run). */
     public SimulationResult getAlgs4PriorityResult() {
         return algs4PriorityResult;
     }
 
-    /** True when the own binary heap and algs4 MinPQ produced identical order and waiting times. */
     public boolean isPriorityMatchesAlgs4() {
         return priorityMatchesAlgs4;
     }
 
-    /** Compares treatment order, treatment start time and waiting time of two results. */
     public static boolean sameTreatmentOutcome(SimulationResult first, SimulationResult second) {
         List<Patient> a = first.getTreatedPatients();
         List<Patient> b = second.getTreatedPatients();

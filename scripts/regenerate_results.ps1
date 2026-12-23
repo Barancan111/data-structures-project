@@ -1,16 +1,3 @@
-# Rebuilds the project and regenerates every file in data\ and results\ that is produced by
-# the programs:
-#   data\patients.csv               (200 simulated patients, seed 2026)
-#   results\generator_output.txt
-#   results\test_output.txt
-#   results\benchmark_output.txt
-#   results\benchmark_results.csv
-#   results\chart_*.svg
-#   results\console_demo.txt
-#   results\policy_comparison_200.txt
-#   results\error_handling_demo.txt
-#
-# Usage:  powershell -ExecutionPolicy Bypass -File scripts\regenerate_results.ps1
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root

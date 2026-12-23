@@ -1,5 +1,3 @@
-# Compiles the project, runs the performance benchmark and regenerates the SVG charts.
-# Usage:  powershell -ExecutionPolicy Bypass -File scripts\run_benchmark.ps1
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root

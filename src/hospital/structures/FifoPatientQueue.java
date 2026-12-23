@@ -7,12 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 
-/**
- * Ordinary FIFO waiting line backed by the Princeton algs4 {@link Queue}.
- * It is the baseline policy used in the required priority queue vs. FIFO comparison.
- */
 public class FifoPatientQueue implements PatientQueue {
-
     private final Queue<Patient> queue = new Queue<>();
 
     @Override

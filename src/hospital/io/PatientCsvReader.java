@@ -12,15 +12,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Reads patients from a UTF-8 CSV file with the columns:
- * {@code id,name,urgency,arrivalTime}.
- *
- * <p>The header row is optional. Blank lines are ignored. Every format problem is
- * reported as an {@link IllegalArgumentException} that contains the offending line number.</p>
- */
 public final class PatientCsvReader {
-
     public static final String HEADER = "id,name,urgency,arrivalTime";
 
     private PatientCsvReader() {
@@ -52,7 +44,7 @@ public final class PatientCsvReader {
                     continue;
                 }
                 if (lineNumber == 1 && trimmed.startsWith("\uFEFF")) {
-                    trimmed = trimmed.substring(1).trim();   // strip UTF-8 BOM if present
+                    trimmed = trimmed.substring(1).trim();
                     if (trimmed.isEmpty()) {
                         continue;
                     }

@@ -8,13 +8,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.NoSuchElementException;
 
-/**
- * Adapter that exposes the Princeton algs4 {@link MinPQ} (binary heap) through the
- * {@link PatientQueue} interface, so it can be used interchangeably with the
- * student-written {@link BinaryHeapPriorityQueue} and the FIFO queue.
- */
 public class Algs4MinPQAdapter implements PatientQueue {
-
     private final MinPQ<Patient> priorityQueue;
 
     public Algs4MinPQAdapter(Comparator<Patient> comparator) {
@@ -65,10 +59,6 @@ public class Algs4MinPQAdapter implements PatientQueue {
         }
     }
 
-    /**
-     * algs4 MinPQ's iterator returns the keys in ascending order without modifying the
-     * priority queue (it iterates over a private copy).
-     */
     @Override
     public List<Patient> snapshotInOrder() {
         List<Patient> ordered = new ArrayList<>(priorityQueue.size());
