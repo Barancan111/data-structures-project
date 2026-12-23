@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="3. Generate Dataset (200 patients)" type="Application" factoryName="Application" nameIsGenerated="false">
+    <option name="MAIN_CLASS_NAME" value="hospital.io.PatientDatasetGenerator" />
+    <module name="HospitalPatientPrioritySystem" />
+    <option name="PROGRAM_PARAMETERS" value="200 data/patients.csv 2026" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

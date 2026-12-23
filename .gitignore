@@ -1,0 +1,21 @@
+# Compiled output
+out/
+*.class
+
+# IntelliJ IDEA local (per-user) files - shared project files are kept on purpose
+.idea/workspace.xml
+.idea/usage.statistics.xml
+.idea/tasks.xml
+.idea/shelf/
+.idea/dictionaries/
+.idea/httpRequests/
+# Nested IntelliJ project accidentally created when opening .idea/runConfigurations as a folder
+.idea/runConfigurations/.idea/
+
+# Local scratch output (e.g. a dataset generated while testing menu option 9)
+/50
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
