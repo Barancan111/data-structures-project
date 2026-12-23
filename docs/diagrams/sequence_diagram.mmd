@@ -1,0 +1,28 @@
+sequenceDiagram
+    actor User
+    participant App as HospitalConsoleApp
+    participant Sys as HospitalPrioritySystem
+    participant PC as PolicyComparison
+    participant SE as SimulationEngine
+    participant Heap as BinaryHeapPriorityQueue
+    participant Lib as Algs4MinPQAdapter
+    participant Q as FifoPatientQueue
+
+    User->>App: menu choice 8
+    App->>Sys: getAllPatientsByArrival()
+    Sys-->>App: 200 patients
+    App->>PC: compare(stream)
+    PC->>SE: run(stream, new BinaryHeapPriorityQueue(), "Priority - own heap")
+    loop arrivals and treatments
+        SE->>Heap: add(patient) / removeNext()
+    end
+    PC->>SE: run(stream, new Algs4MinPQAdapter(), "Priority - algs4 MinPQ")
+    loop arrivals and treatments
+        SE->>Lib: add(patient) / removeNext()
+    end
+    PC->>SE: run(stream, new FifoPatientQueue(), "FIFO - algs4 Queue")
+    loop arrivals and treatments
+        SE->>Q: add(patient) / removeNext()
+    end
+    PC-->>App: ComparisonResult
+    App-->>User: comparison table, percentage changes, longest waits

@@ -1,0 +1,151 @@
+classDiagram
+    direction LR
+    class Patient {
+      -String id
+      -String name
+      -int urgency
+      -int arrivalTime
+      -PatientStatus status
+      -int treatmentStartTime
+      -int waitingTime
+      +markWaiting()
+      +markTreated(int start)
+      +copy() Patient
+      +getServiceTime() int
+    }
+    class PatientStatus {
+      <<enumeration>>
+      SCHEDULED
+      WAITING
+      TREATED
+    }
+    class PatientQueue {
+      <<interface>>
+      +add(Patient)
+      +removeNext() Patient
+      +peekNext() Patient
+      +isEmpty() boolean
+      +size() int
+      +clear()
+      +snapshotInOrder() List
+      +implementationName() String
+    }
+    class BinaryHeapPriorityQueue {
+      -Patient[] heap
+      -int size
+      -Comparator comparator
+      -long comparisons
+      +add(Patient)
+      +removeNext() Patient
+      +getComparisons() long
+      +isMinHeapOrdered() boolean
+      -swim(int k)
+      -sink(int k)
+      -resize(int capacity)
+    }
+    class Algs4MinPQAdapter {
+      -MinPQ priorityQueue
+    }
+    class FifoPatientQueue {
+      -Queue queue
+    }
+    class PatientComparator
+    class ArrivalComparator
+    class WaitingTimeComparator
+    class HospitalPrioritySystem {
+      -SeparateChainingHashST records
+      -MinPQ waitingRoom
+      -MinPQ scheduledArrivals
+      -Queue treatedLog
+      -int clock
+      +loadPatients(List patients)
+      +registerPatient(Patient p) Patient
+      +treatNext() Patient
+      +getWaitingList() List
+      +findPatient(String id) Patient
+    }
+    class SimulationEngine {
+      <<utility>>
+      +run(List stream, PatientQueue queue, String policy)$ SimulationResult
+    }
+    class SimulationResult {
+      +getAverageWait(int urgency) double
+      +getMaxWait(int urgency) int
+      +getTreatedCount() int
+    }
+    class PolicyComparison {
+      <<utility>>
+      +compare(List stream)$ ComparisonResult
+    }
+    class ComparisonResult {
+      +isPriorityMatchesAlgs4() boolean
+    }
+    class ReportService {
+      <<utility>>
+      +longestWaitsFirst(List treated)$ List
+      +topLongestWaits(List treated, int k)$ List
+    }
+    class HospitalConsoleApp {
+      -HospitalPrioritySystem system
+      +run()
+    }
+    class Main {
+      +main(String[] args)$
+    }
+    class PerformanceBenchmark {
+      +run(int[] sizes, int trials, Path csv, PrintStream out)$ List
+    }
+    class PatientCsvReader {
+      +read(Path path)$ List
+    }
+    class PatientDatasetGenerator {
+      +generate(int count, long seed)$ List
+      +writeCsv(Path path, List patients)$ void
+    }
+    class MinPQ {
+      <<algs4>>
+    }
+    class MaxPQ {
+      <<algs4>>
+    }
+    class Queue {
+      <<algs4>>
+    }
+    class SeparateChainingHashST {
+      <<algs4>>
+    }
+    class Merge {
+      <<algs4>>
+    }
+    class Stopwatch {
+      <<algs4>>
+    }
+    class Comparator {
+      <<interface>>
+    }
+    PatientQueue <|.. BinaryHeapPriorityQueue
+    PatientQueue <|.. Algs4MinPQAdapter
+    PatientQueue <|.. FifoPatientQueue
+    Comparator <|.. PatientComparator
+    Comparator <|.. ArrivalComparator
+    Comparator <|.. WaitingTimeComparator
+    Patient --> PatientStatus
+    SimulationEngine ..> PatientQueue
+    SimulationEngine ..> SimulationResult
+    PolicyComparison ..> SimulationEngine
+    PolicyComparison ..> ComparisonResult
+    HospitalPrioritySystem --> SeparateChainingHashST
+    HospitalPrioritySystem --> MinPQ
+    HospitalPrioritySystem --> Queue
+    HospitalPrioritySystem ..> PatientComparator
+    Algs4MinPQAdapter --> MinPQ
+    FifoPatientQueue --> Queue
+    ReportService ..> MaxPQ
+    ReportService ..> Merge
+    PerformanceBenchmark ..> BinaryHeapPriorityQueue
+    PerformanceBenchmark ..> Stopwatch
+    HospitalConsoleApp --> HospitalPrioritySystem
+    HospitalConsoleApp ..> PolicyComparison
+    Main --> HospitalConsoleApp
+    PatientCsvReader ..> Patient
+    PatientDatasetGenerator ..> Patient

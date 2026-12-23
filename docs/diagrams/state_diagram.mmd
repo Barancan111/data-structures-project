@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> SCHEDULED: registered with arrivalTime > clock
+    [*] --> WAITING: registered or loaded with arrivalTime <= clock
+    SCHEDULED --> WAITING: clock reaches arrivalTime (admitArrivals)
+    WAITING --> TREATED: treatNext() removes highest priority
+    TREATED --> [*]
+    note right of WAITING
+      Stored in a min-heap ordered by
+      PatientComparator (urgency, arrival, ID)
+      or by FIFO Queue in the baseline
+    end note
